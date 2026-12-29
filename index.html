@@ -87,18 +87,6 @@
       animation: fadeInUp 0.25s ease forwards;
     }
   </style>
-  <!-- Google tag (gtag.js) -->
-<!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JLG5X6DPCH"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-JLG5X6DPCH');
-  </script>
-  <!-- Google AdSense -->
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5791966047677533"
-     crossorigin="anonymous"></script>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-[#9E3B33]/15 selection:text-[#9E3B33]">
 
@@ -282,11 +270,6 @@
           اطلب مساحة إعلانية
         </button>
       </div>
-      <!--
-        عند قبول موقعك في Carbon Ads:
-        امسح div#carbon-ad-container وضع كود السكربت هنا:
-        <script async type="text/javascript" src="//cdn.carbonads.com/carbon.js?serve=YOUR_SERVE_ID&placement=YOUR_PLACEMENT" id="_carbonads_js"></script>
-      -->
     </section>
 
     <!-- Projects Grid -->
@@ -315,7 +298,7 @@
     </div>
   </footer>
 
-  <!-- INFO MODAL (Contact / Privacy / Terms) -->
+  <!-- INFO MODAL -->
   <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1F2022]/55 p-4 backdrop-blur-xs">
     <div class="w-full max-w-lg rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-6 sm:p-7 shadow-2xl animate-in space-y-4">
       <div class="flex items-start justify-between border-b border-[#D5D0C5] pb-3">
@@ -659,8 +642,12 @@
     }
 
     function checkProfanity(fields) {
-      const combined = normalizeText(fields.join(' '));
-      return BLOCKED_TERMS.some(term => combined.includes(normalizeText(term)));
+      const words = normalizeText(fields.join(' '))
+        .replace(/[^\p{L}\p{N}\s]+/gu, ' ')
+        .split(/\s+/)
+        .filter(Boolean);
+      const blockedSet = new Set(BLOCKED_TERMS.map(term => normalizeText(term)));
+      return words.some(w => blockedSet.has(w));
     }
 
     function escapeHtml(str) {
@@ -871,7 +858,7 @@
         title.textContent = 'تواصل معنا / طلب إعلان';
         body.innerHTML = `
           <p>للاستفسارات، اقتراحات التطوير، أو حجز مساحة رعاية/إعلان في الموقع:</p>
-          <p class="font-bold text-[#1F2022]">البريد الإلكتروني: mashare3matt@proton.me</p>
+          <p class="font-bold text-[#1F2022]">البريد الإلكتروني: contact@mashare3-matet.example</p>
         `;
       } else if (type === 'privacy') {
         title.textContent = 'سياسة الخصوصية';
