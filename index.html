@@ -271,15 +271,41 @@
       <h3 class="text-base font-bold text-[#1F2022]">لا توجد مشاريع مطابقة لخيارات البحث</h3>
       <p class="mt-1 text-xs text-[#52555A]">جرّب تغيير الفلتر أو كن أول من يوثق تجربته في هذا المجال.</p>
     </section>
+
+    <!-- Native Sponsor / Ad Slot (Optional - Safe for AdSense or Direct Sponsors) -->
+    <section id="sponsor-slot" class="rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="space-y-0.5 text-center sm:text-right">
+        <span class="inline-block rounded bg-[#EAE7E1] px-2 py-0.5 text-[10px] font-bold text-[#52555A]">رعاية / إعلان</span>
+        <p class="text-xs sm:text-sm font-bold text-[#1F2022]">هل تقدم أداة أو خدمة تفيد أصحاب المشاريع؟ أعلن هنا لجمهور مستهدف.</p>
+      </div>
+      <button onclick="openInfoModal('contact')" class="rounded-xl border border-[#2D4A3E]/35 bg-[#E8EFEA] px-4 py-2 text-xs font-bold text-[#2D4A3E] hover:bg-[#DCE7DF] transition shrink-0">
+        اطلب مساحة إعلانية
+      </button>
+    </section>
   </main>
 
   <!-- Footer -->
   <footer class="border-t border-[#D5D0C5] bg-[#E3DFD7] py-6 mt-10">
-    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-[#52555A]">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-medium text-[#52555A]">
       <span>أرشيف مشاريع ماتت (Post-Mortem Archive) — جميع التقارير متاحة للتعلم المجتمعي.</span>
-      <span class="text-[#2D4A3E] font-bold">مراقبة تلقائية + مراجعة أدمن</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openInfoModal('contact')" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] px-3 py-1.5 text-xs font-bold text-[#1F2022] hover:bg-white transition">تواصل معنا</button>
+        <button onclick="openInfoModal('privacy')" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] px-3 py-1.5 text-xs font-bold text-[#1F2022] hover:bg-white transition">سياسة الخصوصية</button>
+        <button onclick="openInfoModal('terms')" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] px-3 py-1.5 text-xs font-bold text-[#1F2022] hover:bg-white transition">الشروط والأحكام</button>
+      </div>
     </div>
   </footer>
+
+  <!-- INFO / CONTACT MODAL -->
+  <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1F2022]/55 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-lg rounded-2xl border border-[#D5D0C5] bg-[#FFFFFF] p-6 sm:p-7 shadow-2xl animate-in space-y-4">
+      <div class="flex items-start justify-between border-b border-[#D5D0C5] pb-3.5">
+        <h3 id="info-modal-title" class="text-lg font-black text-[#1F2022]">معلومات</h3>
+        <button onclick="closeInfoModal()" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] p-1.5 text-[#52555A] hover:text-[#1F2022]" aria-label="إغلاق">✕</button>
+      </div>
+      <div id="info-modal-body" class="text-xs sm:text-sm text-[#52555A] leading-relaxed space-y-3"></div>
+    </div>
+  </div>
 
   <!-- AUTH MODAL -->
   <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1F2022]/55 p-4 backdrop-blur-xs">
@@ -548,14 +574,6 @@
       }
     ];
 
-    const ALL_REASONS = [
-      'تسويق ضعيف', 'نفاد الميزانية', 'منتج غير مطلوب', 'مشاكل تقنية', 'فقدان الشغف',
-      'خلاف بين الشركاء', 'تسعير خاطئ', 'منافسة شرسة', 'سوء إدارة المخزون', 'توسع سريع ومبكر',
-      'مشاكل في التوصيل/الشحن', 'قلة الخبرة في المجال', 'اعتماد على مصدر دخل واحد',
-      'عوائق قانونية أو تراخيص', 'خدمة عملاء سيئة', 'احتراق نفسي وضغط عمل',
-      'تغيّر السوق أو التضخم', 'سوء اختيار الموردين', 'إطلاق متأخر جداً', 'سوء اختيار الموقع الجغرافي'
-    ];
-
     const BLOCKED_TERMS = [
       'كس', 'كسم', 'كسمك', 'احا', 'عرص', 'معرص', 'خول', 'شرموط', 'شرموطة', 'متناك', 'منيك',
       'قحبة', 'زبي', 'طيز', 'نياك', 'نياكة', 'نيك', 'سكس', 'سكسي', 'بورنو', 'خرا', 'بضان',
@@ -640,6 +658,44 @@
         toast.classList.remove('flex');
       }, 3600);
     }
+
+    window.openInfoModal = function (type) {
+      const modal = document.getElementById('info-modal');
+      const title = document.getElementById('info-modal-title');
+      const body = document.getElementById('info-modal-body');
+
+      if (type === 'contact') {
+        title.textContent = 'تواصل معنا والرعايات';
+        body.innerHTML = `
+          <p>للاستفسارات، طلب حذف تقرير، أو حجز مساحة رعاية/إعلان داخل الأرشيف:</p>
+          <div class="rounded-xl border border-[#D5D0C5] bg-[#F5F3EE] p-3.5 space-y-1">
+            <div><strong class="text-[#1F2022]">البريد الإلكتروني:</strong> contact@mashare3-matet.example</div>
+            <div><strong class="text-[#1F2022]">نوع الرعاية:</strong> بانر نصي/تصويري متوافق مع هوية الموقع</div>
+          </div>
+        `;
+      } else if (type === 'privacy') {
+        title.textContent = 'سياسة الخصوصية';
+        body.innerHTML = `
+          <p>نحترم خصوصيتك: نستخدم بيانات المصادقة فقط لإدارة حسابك وربط التقارير التي توثقها.</p>
+          <p>لا يتم بيع بيانات المستخدمين لأطراف ثالثة. قد تستخدم شبكات الإعلان (مثل AdSense) ملفات تعريف الارتباط لعرض إعلانات ملائمة.</p>
+        `;
+      } else {
+        title.textContent = 'الشروط والأحكام';
+        body.innerHTML = `
+          <p>التقارير المنشورة تعبّر عن تجارب أصحابها لأغراض تعليمية فقط ولا تُعد استشارة مالية أو قانونية.</p>
+          <p>يُمنع نشر الإساءات أو التشهير أو الروابط الضارة، وتخضع جميع المشاركات للمراجعة.</p>
+        `;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    };
+
+    window.closeInfoModal = function () {
+      const modal = document.getElementById('info-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
 
     function loadLocalProjects() {
       try {
