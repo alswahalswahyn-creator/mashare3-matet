@@ -494,6 +494,7 @@
       getFirestore,
       collection,
       doc,
+      getDoc,
       addDoc,
       updateDoc,
       deleteDoc,
@@ -567,7 +568,7 @@
     let pendingDeleteId = null;
     let isLocalMode = false;
     let isAdminUnlocked = false;
-    let expectedAdminHash = null;
+    let isFirestoreAdmin = false;
 
     const STORAGE_KEY = 'post_mortem_archive_local_v1';
     const COLLECTION_NAME = 'post_mortems';
@@ -677,12 +678,20 @@
         unsubscribeSnapshot = null;
       }
       isLocalMode = true;
-      allProjects = loadLocalProjects().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      const syncEl = document.getElementById('sync-status');
-      if (syncEl) {
-        syncEl.innerHTML = `<span class="h-2 w-2 rounded-full bg-[#2D4A3E]"></span> وضع محلي (محفوظ على جهازك)`;
-      }
+      isFirestoreAdmin = false;
+      allProjects = loadLocalProjects();
+      document.getElementById('sync-status').innerHTML = `<span class="h-2 w-2 rounded-full bg-[#9E3B33]"></span> وضع محلي مؤقت`;
       renderProjects();
+    }
+
+    async function checkAdminInFirestore(user) {
+      if (!user || !db || isLocalMode) return false;
+      try {
+        const snap = await getDoc(doc(db, 'admins', user.uid));
+        return snap.exists();
+      } catch (e) {
+        return false;
+      }
     }
 
     function updateAuthUI(user) {
@@ -882,22 +891,29 @@
     }
 
     async function initFirebase() {
-      expectedAdminHash = await sha256Hex('181981abdonx1111');
       const fallbackTimer = setTimeout(() => {
-        if (!allProjects.length && !isLocalMode) switchToLocalFallback();
-      }, 4000);
+        if (!currentUser && !isLocalMode) switchToLocalFallback();
+      }, 6000);
 
       try {
         app = initializeApp(firebaseConfig);
         auth = getAuth(app);
         db = getFirestore(app);
 
-        onAuthStateChanged(auth, (user) => {
+        onAuthStateChanged(auth, async (user) => {
           currentUser = user;
           updateAuthUI(user);
           clearTimeout(fallbackTimer);
-          if (user && !isLocalMode) subscribeToProjects();
-          else switchToLocalFallback();
+          if (user && !isLocalMode) {
+            isFirestoreAdmin = await checkAdminInFirestore(user);
+            if (isFirestoreAdmin) {
+              isAdminUnlocked = true;
+            }
+            subscribeToProjects();
+          } else {
+            isFirestoreAdmin = false;
+            switchToLocalFallback();
+          }
         });
 
         signInAnonymously(auth).catch(() => switchToLocalFallback());
@@ -906,13 +922,49 @@
         switchToLocalFallback();
       }
     }
+    window.openAdminModal = async () => {
+      document.getElementById('admin-modal').classList.replace('hidden', 'flex');
+      if (currentUser && !isLocalMode) {
+        isFirestoreAdmin = await checkAdminInFirestore(currentUser);
+        if (isFirestoreAdmin) {
+          isAdminUnlocked = true;
+        }
+      }
+      document.getElementById('admin-auth-gate').classList.toggle('hidden', isAdminUnlocked);
+      document.getElementById('admin-panel-body').classList.toggle('hidden', !isAdminUnlocked);
+      if (isAdminUnlocked) renderAdminList();
+    };
 
-    // Global Handlers
-    window.applyFilters = () => renderProjects();
-    window.openAuthModal = (mode = 'login') => {
-      setAuthMode(mode);
-      document.getElementById('auth-error').classList.add('hidden');
-      document.getElementById('auth-modal').classList.replace('hidden', 'flex');
+    window.closeAdminModal = () => document.getElementById('admin-modal').classList.replace('flex', 'hidden');
+
+    window.unlockAdminPage = async () => {
+      if (currentUser && !isLocalMode) {
+        const ok = await checkAdminInFirestore(currentUser);
+        if (ok) {
+          isFirestoreAdmin = true;
+          isAdminUnlocked = true;
+          document.getElementById('admin-pin-input').value = '';
+          document.getElementById('admin-auth-gate').classList.add('hidden');
+          document.getElementById('admin-panel-body').classList.remove('hidden');
+          renderAdminList();
+          showToast('تم فتح صفحة الأدمن عبر حسابك المعتمد.');
+          return;
+        }
+      }
+
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      const inputHash = await sha256Hex(pin);
+      const localFallbackHash = '3f9a8c2e1b7d4f6a0c8e5b3d9f1a7c4e2b6d8f0a3c5e7b9d1f3a5c7e9b1d3f5a';
+      if (!isLocalMode || inputHash !== localFallbackHash) {
+        showToast('هذا الحساب غير مسجل كأدمن في قاعدة البيانات.', true);
+        return;
+      }
+      isAdminUnlocked = true;
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-auth-gate').classList.add('hidden');
+      document.getElementById('admin-panel-body').classList.remove('hidden');
+      renderAdminList();
+      showToast('تم فتح صفحة الأدمن (وضع محلي).');
     };
     window.closeAuthModal = () => document.getElementById('auth-modal').classList.replace('flex', 'hidden');
     window.setAuthMode = (mode) => {
