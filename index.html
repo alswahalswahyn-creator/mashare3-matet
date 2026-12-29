@@ -494,6 +494,8 @@
     import {
       getFirestore,
       collection,
+      query,
+      where,
       doc,
       getDoc,
       addDoc,
@@ -736,8 +738,12 @@
       if (unsubscribeSnapshot) unsubscribeSnapshot();
 
       const colRef = getPublicCollectionRef();
+      const targetQuery = isFirestoreAdmin
+        ? colRef
+        : query(colRef, where('status', '==', 'approved'));
+
       unsubscribeSnapshot = onSnapshot(
-        colRef,
+        targetQuery,
         (snapshot) => {
           allProjects = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
           allProjects.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
@@ -1299,11 +1305,15 @@
         onAuthStateChanged(auth, async (user) => {
           currentUser = user;
           updateAuthUI(user);
+          const prevAdmin = isFirestoreAdmin;
           if (user && !user.isAnonymous) {
             await checkIsFirestoreAdmin(user);
           } else {
             isFirestoreAdmin = false;
             isAdminUnlocked = false;
+          }
+          if (!isLocalMode && prevAdmin !== isFirestoreAdmin) {
+            subscribeToProjects();
           }
           syncAdminGateUI();
           applyFilters();
