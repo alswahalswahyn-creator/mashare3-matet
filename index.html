@@ -259,6 +259,24 @@
       </select>
     </section>
 
+    <!-- Sponsor / Carbon Ads Slot -->
+    <section id="sponsor-slot" class="rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div id="carbon-ad-container" class="w-full flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div class="space-y-0.5 text-center sm:text-right">
+          <span class="inline-block rounded bg-[#EAE7E1] px-2 py-0.5 text-[10px] font-bold text-[#52555A]">رعاية / إعلان (Carbon Ads)</span>
+          <p class="text-xs sm:text-sm font-bold text-[#1F2022]">هل تقدم أداة أو خدمة تفيد أصحاب المشاريع؟ أعلن هنا لجمهور مستهدف.</p>
+        </div>
+        <button onclick="openInfoModal('contact')" class="rounded-xl border border-[#2D4A3E]/35 bg-[#E8EFEA] px-4 py-2 text-xs font-bold text-[#2D4A3E] hover:bg-[#DCE7DF] transition shrink-0">
+          اطلب مساحة إعلانية
+        </button>
+      </div>
+      <!--
+        عند قبول موقعك في Carbon Ads:
+        امسح div#carbon-ad-container وضع كود السكربت هنا:
+        <script async type="text/javascript" src="//cdn.carbonads.com/carbon.js?serve=YOUR_SERVE_ID&placement=YOUR_PLACEMENT" id="_carbonads_js"></script>
+      -->
+    </section>
+
     <!-- Projects Grid -->
     <section id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
       <div class="col-span-full rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-12 text-center text-sm font-bold text-[#52555A]">
@@ -271,39 +289,29 @@
       <h3 class="text-base font-bold text-[#1F2022]">لا توجد مشاريع مطابقة لخيارات البحث</h3>
       <p class="mt-1 text-xs text-[#52555A]">جرّب تغيير الفلتر أو كن أول من يوثق تجربته في هذا المجال.</p>
     </section>
-
-    <!-- Native Sponsor / Ad Slot (Optional - Safe for AdSense or Direct Sponsors) -->
-    <section id="sponsor-slot" class="rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <div class="space-y-0.5 text-center sm:text-right">
-        <span class="inline-block rounded bg-[#EAE7E1] px-2 py-0.5 text-[10px] font-bold text-[#52555A]">رعاية / إعلان</span>
-        <p class="text-xs sm:text-sm font-bold text-[#1F2022]">هل تقدم أداة أو خدمة تفيد أصحاب المشاريع؟ أعلن هنا لجمهور مستهدف.</p>
-      </div>
-      <button onclick="openInfoModal('contact')" class="rounded-xl border border-[#2D4A3E]/35 bg-[#E8EFEA] px-4 py-2 text-xs font-bold text-[#2D4A3E] hover:bg-[#DCE7DF] transition shrink-0">
-        اطلب مساحة إعلانية
-      </button>
-    </section>
   </main>
 
   <!-- Footer -->
   <footer class="border-t border-[#D5D0C5] bg-[#E3DFD7] py-6 mt-10">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-medium text-[#52555A]">
       <span>أرشيف مشاريع ماتت (Post-Mortem Archive) — جميع التقارير متاحة للتعلم المجتمعي.</span>
-      <div class="flex flex-wrap items-center gap-2">
-        <button onclick="openInfoModal('contact')" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] px-3 py-1.5 text-xs font-bold text-[#1F2022] hover:bg-white transition">تواصل معنا</button>
-        <button onclick="openInfoModal('privacy')" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] px-3 py-1.5 text-xs font-bold text-[#1F2022] hover:bg-white transition">سياسة الخصوصية</button>
-        <button onclick="openInfoModal('terms')" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] px-3 py-1.5 text-xs font-bold text-[#1F2022] hover:bg-white transition">الشروط والأحكام</button>
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <button onclick="openInfoModal('contact')" class="font-bold text-[#1F2022] hover:text-[#9E3B33] transition">تواصل معنا</button>
+        <button onclick="openInfoModal('privacy')" class="font-bold text-[#1F2022] hover:text-[#9E3B33] transition">سياسة الخصوصية</button>
+        <button onclick="openInfoModal('terms')" class="font-bold text-[#1F2022] hover:text-[#9E3B33] transition">الشروط والأحكام</button>
       </div>
     </div>
   </footer>
 
-  <!-- INFO / CONTACT MODAL -->
+  <!-- INFO MODAL (Contact / Privacy / Terms) -->
   <div id="info-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1F2022]/55 p-4 backdrop-blur-xs">
-    <div class="w-full max-w-lg rounded-2xl border border-[#D5D0C5] bg-[#FFFFFF] p-6 sm:p-7 shadow-2xl animate-in space-y-4">
-      <div class="flex items-start justify-between border-b border-[#D5D0C5] pb-3.5">
+    <div class="w-full max-w-lg rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-6 sm:p-7 shadow-2xl animate-in space-y-4">
+      <div class="flex items-start justify-between border-b border-[#D5D0C5] pb-3">
         <h3 id="info-modal-title" class="text-lg font-black text-[#1F2022]">معلومات</h3>
-        <button onclick="closeInfoModal()" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] p-1.5 text-[#52555A] hover:text-[#1F2022]" aria-label="إغلاق">✕</button>
+        <button onclick="closeInfoModal()" class="rounded-lg border border-[#D5D0C5] bg-white p-1.5 text-[#52555A] hover:text-[#1F2022]" aria-label="إغلاق">✕</button>
       </div>
-      <div id="info-modal-body" class="text-xs sm:text-sm text-[#52555A] leading-relaxed space-y-3"></div>
+      <div id="info-modal-body" class="text-xs sm:text-sm text-[#52555A] leading-relaxed space-y-2.5"></div>
+      <button onclick="closeInfoModal()" class="w-full rounded-xl bg-[#2D4A3E] py-2.5 text-xs font-bold text-white hover:bg-[#233A31] transition">حسناً</button>
     </div>
   </div>
 
@@ -485,19 +493,15 @@
         <button onclick="closeAdminModal()" class="rounded-lg border border-[#D5D0C5] bg-white p-1.5 text-[#52555A] hover:text-[#1F2022]" aria-label="إغلاق">✕</button>
       </div>
 
-      <div id="admin-auth-gate" class="rounded-xl border border-[#D5D0C5] bg-white p-5 space-y-3">
-        <div class="text-sm font-black text-[#1F2022]">دخول الأدمن</div>
-        <p id="admin-gate-msg" class="text-xs text-[#52555A]">يتم التحقق تلقائياً من حسابك المسجل في مجموعة admins بقاعدة البيانات.</p>
-        <div id="admin-pin-row" class="hidden flex-col sm:flex-row gap-2.5">
-          <input id="admin-pin-input" type="password" placeholder="رمز الأدمن (وضع محلي فقط)" class="soft-input flex-1 rounded-xl px-3.5 py-2 text-sm" />
-          <button onclick="unlockAdminPage()" class="rounded-xl bg-[#2D4A3E] px-5 py-2 text-xs font-bold text-white hover:bg-[#233A31]">دخول الصفحة</button>
-        </div>
+      <div id="admin-auth-gate" class="rounded-xl border border-[#D5D0C5] bg-white p-5 space-y-3 text-center">
+        <div class="text-sm font-black text-[#1F2022]">صلاحية الأدمن عبر Firestore</div>
+        <p id="admin-gate-msg" class="text-xs text-[#52555A]">جاري التحقق من صلاحية الحساب...</p>
       </div>
 
       <div id="admin-panel-body" class="hidden space-y-4">
         <div class="flex items-center justify-between">
           <span class="text-xs font-bold text-[#52555A]">التجارب بانتظار الموافقة: <strong id="admin-pending-count" class="text-[#9E3B33]">0</strong></span>
-          <button onclick="lockAdminPage()" class="rounded-lg border border-[#D5D0C5] bg-white px-3 py-1 text-xs font-bold text-[#52555A] hover:text-[#1F2022]">قفل الصفحة</button>
+          <button onclick="closeAdminModal()" class="rounded-lg border border-[#D5D0C5] bg-white px-3 py-1 text-xs font-bold text-[#52555A] hover:text-[#1F2022]">إغلاق</button>
         </div>
         <div id="admin-pending-list" class="space-y-3"></div>
       </div>
@@ -520,14 +524,14 @@
     import {
       getFirestore,
       collection,
-      query,
-      where,
       doc,
       getDoc,
       addDoc,
       updateDoc,
       deleteDoc,
-      onSnapshot
+      onSnapshot,
+      query,
+      where
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = 'mashare3-matet';
@@ -543,6 +547,7 @@
 
     const SEED_PROJECTS = [
       {
+        id: "seed-1",
         name: "متجر أدوات منزلية موسمية",
         category: "متجر إلكتروني",
         duration: "5 شهور",
@@ -558,6 +563,7 @@
         createdAt: Date.now() - 86400000 * 5
       },
       {
+        id: "seed-2",
         name: "تطبيق حجز مواعيد محلي",
         category: "تطبيق/موقع",
         duration: "8 شهور",
@@ -577,8 +583,7 @@
     const BLOCKED_TERMS = [
       'كس', 'كسم', 'كسمك', 'احا', 'عرص', 'معرص', 'خول', 'شرموط', 'شرموطة', 'متناك', 'منيك',
       'قحبة', 'زبي', 'طيز', 'نياك', 'نياكة', 'نيك', 'سكس', 'سكسي', 'بورنو', 'خرا', 'بضان',
-      'fuck', 'fucker', 'fucking', 'shit', 'bitch', 'asshole', 'bastard', 'dick', 'cock', 'pussy', 'whore', 'slut',
-      'merde', 'putain', 'pute', 'connard', 'salope', 'puta', 'mierda', 'siktir', 'orospu'
+      'fuck', 'fucker', 'fucking', 'shit', 'bitch', 'asshole', 'bastard', 'dick', 'cock', 'pussy', 'whore', 'slut'
     ];
 
     let app, auth, db;
@@ -588,46 +593,62 @@
     let authMode = 'login';
     let pendingDeleteId = null;
     let isLocalMode = false;
-    let isAdminUnlocked = false;
     let isFirestoreAdmin = false;
-    let localModeReason = '';
 
     const STORAGE_KEY = 'post_mortem_archive_local_v1';
-    const COLLECTION_NAME = 'post_mortems';
+    const COLLECTION_PATH = ['artifacts', appId, 'public', 'data', 'post_mortems'];
 
-    function withTimeout(promise, ms = 5000) {
-      return Promise.race([
-        promise,
-        new Promise((_, reject) => setTimeout(() => reject(new Error('TIMEOUT')), ms))
-      ]);
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toast-dot');
+      document.getElementById('toast-msg').textContent = msg;
+      dot.className = `h-2.5 w-2.5 rounded-full shrink-0 ${isError ? 'bg-[#9E3B33]' : 'bg-[#2D4A3E]'}`;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3600);
     }
 
-    function normalizeTextForModeration(input) {
+    function setSyncStatus(text, isOk = true) {
+      const el = document.getElementById('sync-status');
+      if (!el) return;
+      el.className = `inline-flex items-center gap-1.5 text-[11px] font-bold ${isOk ? 'text-[#2D4A3E]' : 'text-[#9E3B33]'}`;
+      el.innerHTML = `<span class="h-2 w-2 rounded-full ${isOk ? 'bg-[#2D4A3E]' : 'bg-[#9E3B33]'}"></span>${text}`;
+    }
+
+    function formatAuthError(err) {
+      const code = err?.code || '';
+      if (code === 'auth/email-already-in-use') {
+        return 'هذا البريد الإلكتروني مسجّل بالفعل. انتقل إلى تبويب «لدي حساب» لتسجيل الدخول أو استخدم Google.';
+      }
+      if (code === 'auth/operation-not-allowed') {
+        return 'التسجيل بالبريد وكلمة المرور غير مفعّل في Firebase حالياً. فعّله من Sign-in method.';
+      }
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+        return 'البريد الإلكتروني أو كلمة المرور غير صحيحة.';
+      }
+      if (code === 'auth/weak-password') {
+        return 'كلمة المرور ضعيفة، يجب أن تكون 6 أحرف على الأقل.';
+      }
+      return err?.message || 'حدث خطأ أثناء تسجيل الدخول.';
+    }
+
+    function normalizeText(input) {
       return String(input || '')
         .toLowerCase()
         .replace(/[\u064B-\u065F\u0670]/g, '')
         .replace(/[إأآا]/g, 'ا')
         .replace(/ى/g, 'ي')
         .replace(/ة/g, 'ه')
-        .replace(/[+._\-/*\\~^`´'"(),:;!?@#$%^&*=<>[\]{}]/g, '')
-        .replace(/(.)\1{2,}/g, '$1$1')
-        .replace(/\s+/g, ' ')
         .trim();
     }
 
-    function checkProfanityBot(fields) {
-      const rawCompact = String(fields.join(' ') || '').toLowerCase().replace(/[^a-z0-9\u0621-\u064A]/g, '');
-      const normalizedCombined = normalizeTextForModeration(fields.join(' '));
-      const normalizedCompact = normalizedCombined.replace(/\s+/g, '');
-
-      for (const term of BLOCKED_TERMS) {
-        const cleanTerm = normalizeTextForModeration(term).replace(/\s+/g, '');
-        if (!cleanTerm) continue;
-        if (rawCompact.includes(cleanTerm) || normalizedCompact.includes(cleanTerm)) {
-          return { flagged: true, reason: `كلمة غير لائقة (${term})` };
-        }
-      }
-      return { flagged: false, reason: '' };
+    function checkProfanity(fields) {
+      const combined = normalizeText(fields.join(' '));
+      return BLOCKED_TERMS.some(term => combined.includes(normalizeText(term)));
     }
 
     function escapeHtml(str) {
@@ -639,76 +660,12 @@
         .replace(/'/g, '&#039;');
     }
 
-    function formatEgp(num) {
-      const n = Number(num) || 0;
-      return n.toLocaleString('ar-EG') + ' ج.م';
-    }
-
-    function showToast(msg, type = 'success') {
-      const toast = document.getElementById('toast');
-      const dot = document.getElementById('toast-dot');
-      const text = document.getElementById('toast-msg');
-      text.textContent = msg;
-      dot.className = `h-2.5 w-2.5 rounded-full shrink-0 ${type === 'error' ? 'bg-[#9E3B33]' : 'bg-[#2D4A3E]'}`;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3600);
-    }
-
-    window.openInfoModal = function (type) {
-      const modal = document.getElementById('info-modal');
-      const title = document.getElementById('info-modal-title');
-      const body = document.getElementById('info-modal-body');
-
-      if (type === 'contact') {
-        title.textContent = 'تواصل معنا والرعايات';
-        body.innerHTML = `
-          <p>للاستفسارات، طلب حذف تقرير، أو حجز مساحة رعاية/إعلان داخل الأرشيف:</p>
-          <div class="rounded-xl border border-[#D5D0C5] bg-[#F5F3EE] p-3.5 space-y-1">
-            <div><strong class="text-[#1F2022]">البريد الإلكتروني:</strong> mashare3matt@proton.me</div>
-            <div><strong class="text-[#1F2022]">نوع الرعاية:</strong> بانر نصي/تصويري متوافق مع هوية الموقع</div>
-          </div>
-        `;
-      } else if (type === 'privacy') {
-        title.textContent = 'سياسة الخصوصية';
-        body.innerHTML = `
-          <p>نحترم خصوصيتك: نستخدم بيانات المصادقة فقط لإدارة حسابك وربط التقارير التي توثقها.</p>
-          <p>لا يتم بيع بيانات المستخدمين لأطراف ثالثة. قد تستخدم شبكات الإعلان (مثل AdSense) ملفات تعريف الارتباط لعرض إعلانات ملائمة.</p>
-        `;
-      } else {
-        title.textContent = 'الشروط والأحكام';
-        body.innerHTML = `
-          <p>التقارير المنشورة تعبّر عن تجارب أصحابها لأغراض تعليمية فقط ولا تُعد استشارة مالية أو قانونية.</p>
-          <p>يُمنع نشر الإساءات أو التشهير أو الروابط الضارة، وتخضع جميع المشاركات للمراجعة.</p>
-        `;
-      }
-
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    };
-
-    window.closeInfoModal = function () {
-      const modal = document.getElementById('info-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
     function loadLocalProjects() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) {
-          const seeded = SEED_PROJECTS.map((item, idx) => ({ ...item, id: 'seed-' + (idx + 1) }));
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(seeded));
-          return seeded;
-        }
-        const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) ? parsed : [];
+        return raw ? JSON.parse(raw) : [...SEED_PROJECTS];
       } catch {
-        return SEED_PROJECTS.map((item, idx) => ({ ...item, id: 'seed-' + (idx + 1) }));
+        return [...SEED_PROJECTS];
       }
     }
 
@@ -718,182 +675,114 @@
       } catch {}
     }
 
-    async function checkIsFirestoreAdmin(user) {
-      if (!db || !user || user.isAnonymous || isLocalMode) {
-        isFirestoreAdmin = false;
-        return false;
-      }
+    function activateLocalMode(reasonText) {
+      isLocalMode = true;
+      allProjects = loadLocalProjects();
+      setSyncStatus(`وضع محلي مؤقت${reasonText ? ` (${reasonText})` : ''}`, false);
+      renderAll();
+    }
+
+    async function checkAdminStatus(user) {
+      isFirestoreAdmin = false;
+      if (!user || isLocalMode || !db) return false;
       try {
-        const snap = await withTimeout(getDoc(doc(db, 'admins', user.uid)), 5000);
+        const snap = await getDoc(doc(db, 'admins', user.uid));
         isFirestoreAdmin = snap.exists();
         return isFirestoreAdmin;
-      } catch (e) {
-        console.warn('[Admin Check]', e?.message || e);
-        isFirestoreAdmin = false;
+      } catch {
         return false;
       }
     }
 
-    function syncAdminGateUI() {
-      const gate = document.getElementById('admin-auth-gate');
-      const body = document.getElementById('admin-panel-body');
-      const msg = document.getElementById('admin-gate-msg');
-      const pinRow = document.getElementById('admin-pin-row');
-      if (!gate || !body) return;
-
-      if (isFirestoreAdmin && !isLocalMode) {
-        isAdminUnlocked = true;
-        gate.classList.add('hidden');
-        body.classList.remove('hidden');
-        renderAdminPendingList();
-        return;
-      }
-
-      isAdminUnlocked = false;
-      gate.classList.remove('hidden');
-      body.classList.add('hidden');
-
-      if (isLocalMode) {
-        if (msg) msg.textContent = `الموقع في وضع محلي مؤقت (${localModeReason || 'تعذر الاتصال بـ Firestore'}). تحقق من الاتصال أو قواعد الأمان.`;
-        if (pinRow) pinRow.classList.add('hidden');
-      } else if (!currentUser || currentUser.isAnonymous) {
-        if (msg) msg.textContent = 'سجّل الدخول بحساب الأدمن (Google أو البريد) أولاً للتحقق التلقائي.';
-        if (pinRow) pinRow.classList.add('hidden');
-      } else {
-        if (msg) msg.textContent = `الحساب (${currentUser.uid}) غير مضاف في مجموعة admins بقاعدة البيانات.`;
-        if (pinRow) pinRow.classList.add('hidden');
-      }
-    }
-
-    function switchToLocalMode(reason = '') {
-      isLocalMode = true;
-      isFirestoreAdmin = false;
-      isAdminUnlocked = false;
-      localModeReason = String(reason || '');
+    function subscribeToProjects() {
       if (unsubscribeSnapshot) {
         unsubscribeSnapshot();
         unsubscribeSnapshot = null;
       }
-      allProjects = loadLocalProjects();
-      const statusEl = document.getElementById('sync-status');
-      if (statusEl) {
-        const suffix = localModeReason ? ` (${escapeHtml(localModeReason)})` : '';
-        statusEl.innerHTML = `<span class="h-2 w-2 rounded-full bg-[#9E3B33]"></span> وضع محلي مؤقت${suffix}`;
-        statusEl.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold text-[#9E3B33]';
+      if (!db) {
+        activateLocalMode('no-db');
+        return;
       }
-      syncAdminGateUI();
-      applyFilters();
-    }
 
-    function getPublicCollectionRef() {
-      return collection(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME);
-    }
-
-    function subscribeToProjects() {
-      if (isLocalMode || !db) return;
-      if (unsubscribeSnapshot) unsubscribeSnapshot();
-
-      const colRef = getPublicCollectionRef();
-      const targetQuery = isFirestoreAdmin
+      const colRef = collection(db, ...COLLECTION_PATH);
+      const q = isFirestoreAdmin
         ? colRef
         : query(colRef, where('status', '==', 'approved'));
 
       unsubscribeSnapshot = onSnapshot(
-        targetQuery,
+        q,
         (snapshot) => {
-          allProjects = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          allProjects.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          const statusEl = document.getElementById('sync-status');
-          if (statusEl) {
-            statusEl.innerHTML = `<span class="h-2 w-2 rounded-full bg-[#2D4A3E]"></span> متصل ومزامنة فورية`;
-            statusEl.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2D4A3E]';
-          }
-          syncAdminGateUI();
-          applyFilters();
+          isLocalMode = false;
+          allProjects = snapshot.docs
+            .map(d => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          setSyncStatus('متصل ومزامنة فورية', true);
+          renderAll();
         },
         (err) => {
-          console.warn('[Firestore Snapshot]', err?.code || err?.message || err);
-          switchToLocalMode(err?.code || 'firestore-error');
+          console.error('Firestore onSnapshot error:', err);
+          activateLocalMode(err?.code || 'error');
         }
       );
     }
 
-    function updateAuthUI(user) {
-      const loggedOut = document.getElementById('auth-logged-out');
-      const loggedIn = document.getElementById('auth-logged-in');
-      const nameEl = document.getElementById('user-display-name');
+    function renderAll() {
+      const approved = allProjects.filter(p => p.status !== 'pending');
+      const pending = allProjects.filter(p => p.status === 'pending');
 
-      if (user && !user.isAnonymous) {
-        loggedOut.classList.add('hidden');
-        loggedIn.classList.remove('hidden');
-        loggedIn.classList.add('flex');
-        nameEl.textContent = user.displayName || user.email?.split('@')[0] || 'مستخدم';
-      } else {
-        loggedOut.classList.remove('hidden');
-        loggedIn.classList.add('hidden');
-        loggedIn.classList.remove('flex');
-      }
-    }
-
-    function renderStats(projects) {
-      const approved = projects.filter(p => p.status === 'approved');
-      const pending = projects.filter(p => p.status === 'pending');
+      document.getElementById('pending-badge').textContent = pending.length;
+      document.getElementById('admin-pending-count').textContent = pending.length;
 
       document.getElementById('stat-count').textContent = approved.length.toLocaleString('ar-EG');
-      const totalLoss = approved.reduce((sum, p) => sum + (Number(p.lossEgp) || 0), 0);
-      document.getElementById('stat-losses').textContent = formatEgp(totalLoss);
+      const totalLosses = approved.reduce((sum, p) => sum + (Number(p.lossEgp) || 0), 0);
+      document.getElementById('stat-losses').textContent = `${totalLosses.toLocaleString('ar-EG')} ج.م`;
 
-      const counts = {};
+      const reasonCounts = {};
       approved.forEach(p => {
-        if (p.reason) counts[p.reason] = (counts[p.reason] || 0) + 1;
+        if (p.reason) reasonCounts[p.reason] = (reasonCounts[p.reason] || 0) + 1;
       });
-      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-      document.getElementById('stat-top-reason').textContent = sorted[0]?.[0] || '—';
-
-      const pendingBadge = document.getElementById('pending-badge');
-      if (pendingBadge) {
-        pendingBadge.textContent = pending.length;
-        pendingBadge.classList.toggle('hidden', pending.length === 0);
-      }
+      const sortedReasons = Object.entries(reasonCounts).sort((a, b) => b[1] - a[1]);
+      document.getElementById('stat-top-reason').textContent = sortedReasons[0]?.[0] || '—';
 
       const chartEl = document.getElementById('reason-chart');
-      const topSix = sorted.slice(0, 6);
-      const maxVal = topSix[0]?.[1] || 1;
-      if (topSix.length === 0) {
+      if (sortedReasons.length === 0) {
         chartEl.innerHTML = `<div class="col-span-full text-xs text-[#52555A]">لا توجد بيانات كافية بعد.</div>`;
-        return;
-      }
-      chartEl.innerHTML = topSix.map(([reason, count]) => {
-        const pct = Math.max(12, Math.round((count / maxVal) * 100));
-        return `
-          <div class="rounded-xl border border-[#D5D0C5] bg-white p-2.5">
-            <div class="flex items-center justify-between text-[11px] font-bold text-[#1F2022] mb-1.5">
-              <span class="truncate">${escapeHtml(reason)}</span>
-              <span class="text-[#9E3B33] shrink-0 mr-1">${count}</span>
+      } else {
+        const max = sortedReasons[0][1] || 1;
+        chartEl.innerHTML = sortedReasons.slice(0, 6).map(([reason, count]) => `
+          <div class="rounded-xl border border-[#D5D0C5] bg-white p-2.5 space-y-1.5">
+            <div class="flex items-center justify-between gap-1 text-[11px] font-bold">
+              <span class="truncate text-[#1F2022]">${escapeHtml(reason)}</span>
+              <span class="text-[#9E3B33]">${count}</span>
             </div>
             <div class="h-1.5 w-full rounded-full bg-[#EAE7E1] overflow-hidden">
-              <div class="h-full rounded-full bg-[#9E3B33]" style="width:${pct}%"></div>
+              <div class="h-full rounded-full bg-[#9E3B33]" style="width:${Math.round((count / max) * 100)}%"></div>
             </div>
           </div>
-        `;
-      }).join('');
+        `).join('');
+      }
+
+      applyFilters();
+      renderAdminList(pending);
     }
 
-    window.applyFilters = function () {
-      const q = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
-      const cat = document.getElementById('filter-category')?.value || 'الكل';
-      const reason = document.getElementById('filter-reason')?.value || 'الكل';
+    window.applyFilters = function applyFilters() {
+      const search = (document.getElementById('search-input').value || '').toLowerCase().trim();
+      const cat = document.getElementById('filter-category').value;
+      const reason = document.getElementById('filter-reason').value;
 
-      renderStats(allProjects);
-
-      const approved = allProjects.filter(p => p.status === 'approved');
-      const filtered = approved.filter(p => {
-        const matchCat = cat === 'الكل' || p.category === cat;
-        const matchReason = reason === 'الكل' || p.reason === reason;
-        const hay = `${p.name || ''} ${p.lesson || ''} ${p.details || ''} ${p.category || ''} ${p.reason || ''}`.toLowerCase();
-        const matchQ = !q || hay.includes(q);
-        return matchCat && matchReason && matchQ;
-      });
+      const filtered = allProjects
+        .filter(p => p.status !== 'pending')
+        .filter(p => cat === 'الكل' || p.category === cat)
+        .filter(p => reason === 'الكل' || p.reason === reason)
+        .filter(p => {
+          if (!search) return true;
+          return (
+            String(p.name || '').toLowerCase().includes(search) ||
+            String(p.lesson || '').toLowerCase().includes(search) ||
+            String(p.details || '').toLowerCase().includes(search)
+          );
+        });
 
       const grid = document.getElementById('projects-grid');
       const empty = document.getElementById('empty-state');
@@ -903,54 +792,35 @@
         empty.classList.remove('hidden');
         return;
       }
+
       empty.classList.add('hidden');
-
-      const uid = currentUser?.uid || '';
       grid.innerHTML = filtered.map(p => {
-        const upvoted = Array.isArray(p.upvotedBy) && uid && p.upvotedBy.includes(uid);
-        const isOwner = uid && p.authorId === uid;
-        const canManage = isOwner || (isFirestoreAdmin && !isLocalMode);
-
+        const isOwner = currentUser && p.authorId === currentUser.uid;
         return `
           <article class="warm-card rounded-2xl p-5 flex flex-col justify-between gap-4">
             <div class="space-y-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="rounded-lg bg-[#EAE7E1] px-2.5 py-1 text-[11px] font-bold text-[#1F2022]">${escapeHtml(p.category || 'أخرى')}</span>
-                  <span class="rounded-lg bg-[#F9ECEA] px-2.5 py-1 text-[11px] font-bold text-[#9E3B33]">${escapeHtml(p.reason || '')}</span>
+                  <span class="rounded-lg border border-[#D5D0C5] bg-[#EAE7E1] px-2.5 py-0.5 text-[11px] font-bold text-[#1F2022]">${escapeHtml(p.category)}</span>
+                  <span class="rounded-lg border border-[#9E3B33]/25 bg-[#F9ECEA] px-2.5 py-0.5 text-[11px] font-bold text-[#9E3B33]">${escapeHtml(p.reason)}</span>
                 </div>
-                <span class="text-[11px] font-bold text-[#52555A]">مدة الاستمرار: ${escapeHtml(p.duration || '—')}</span>
+                <span class="text-[11px] font-bold text-[#52555A]">مدة الاستمرار: ${escapeHtml(p.duration)}</span>
               </div>
 
-              <h3 onclick="openDetailsModal('${p.id}')" class="cursor-pointer text-lg font-black text-[#1F2022] hover:text-[#9E3B33] transition">
-                ${escapeHtml(p.name)}
-              </h3>
-
-              <div class="rounded-xl border-r-4 border-[#9E3B33] bg-[#F9ECEA]/60 px-3.5 py-2.5 text-xs sm:text-sm font-bold text-[#1F2022]">
-                ${escapeHtml(p.lesson)}
+              <div>
+                <h3 class="text-lg font-black text-[#1F2022]">${escapeHtml(p.name)}</h3>
+                <p class="mt-1.5 rounded-xl border-r-4 border-[#9E3B33] bg-[#F9ECEA]/60 px-3 py-2 text-xs sm:text-sm font-bold text-[#1F2022]">
+                  "${escapeHtml(p.lesson)}"
+                </p>
               </div>
-
-              <p class="text-xs sm:text-sm text-[#52555A] line-clamp-2 leading-relaxed">
-                ${escapeHtml(p.details)}
-              </p>
             </div>
 
-            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#D5D0C5] pt-3.5">
-              <div class="flex items-center gap-3">
-                <span class="text-xs sm:text-sm font-black text-[#9E3B33]">خسارة: ${formatEgp(p.lossEgp)}</span>
-                <button onclick="toggleUpvote('${p.id}')" class="inline-flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs font-bold transition ${upvoted ? 'border-[#2D4A3E] bg-[#E8EFEA] text-[#2D4A3E]' : 'border-[#D5D0C5] bg-white text-[#52555A] hover:text-[#1F2022]'}">
-                  <span>▲</span>
-                  <span>${Number(p.upvotes) || 0}</span>
-                </button>
-              </div>
-
+            <div class="flex items-center justify-between gap-2 border-t border-[#D5D0C5]/80 pt-3">
+              <div class="text-xs font-black text-[#9E3B33]">خسارة: ${(Number(p.lossEgp) || 0).toLocaleString('ar-EG')} ج.م</div>
               <div class="flex items-center gap-1.5">
-                <button onclick="openDetailsModal('${p.id}')" class="rounded-lg border border-[#D5D0C5] bg-white px-3 py-1.5 text-xs font-bold text-[#1F2022] hover:bg-[#EAE7E1]/60">
-                  التفاصيل
-                </button>
-                ${canManage ? `
-                  <button onclick="openEditProjectModal('${p.id}')" class="rounded-lg border border-[#D5D0C5] bg-white px-2.5 py-1.5 text-xs font-bold text-[#2D4A3E] hover:bg-[#E8EFEA]">تعديل</button>
-                  <button onclick="askDeleteProject('${p.id}')" class="rounded-lg border border-[#9E3B33]/30 bg-[#F9ECEA] px-2.5 py-1.5 text-xs font-bold text-[#9E3B33] hover:bg-[#9E3B33] hover:text-white transition">حذف</button>
+                <button onclick="openDetailsModal('${p.id}')" class="rounded-lg border border-[#D5D0C5] bg-white px-3 py-1.5 text-xs font-bold text-[#1F2022] hover:border-[#2D4A3E] transition">التفاصيل</button>
+                ${(isOwner || isFirestoreAdmin) ? `
+                  <button onclick="openDeleteModal('${p.id}')" class="rounded-lg border border-[#9E3B33]/30 bg-[#F9ECEA] px-2.5 py-1.5 text-xs font-bold text-[#9E3B33] hover:bg-[#9E3B33] hover:text-white transition">حذف</button>
                 ` : ''}
               </div>
             </div>
@@ -959,430 +829,324 @@
       }).join('');
     };
 
-    window.openDetailsModal = function (id) {
-      const p = allProjects.find(x => x.id === id);
-      if (!p) return;
-      const modal = document.getElementById('details-modal');
-      const content = document.getElementById('details-content');
-      content.innerHTML = `
-        <div class="flex items-start justify-between border-b border-[#D5D0C5] pb-4 gap-3">
-          <div>
-            <div class="flex flex-wrap items-center gap-2 mb-2">
-              <span class="rounded-lg bg-[#EAE7E1] px-2.5 py-1 text-xs font-bold text-[#1F2022]">${escapeHtml(p.category || '')}</span>
-              <span class="rounded-lg bg-[#F9ECEA] px-2.5 py-1 text-xs font-bold text-[#9E3B33]">${escapeHtml(p.reason || '')}</span>
-            </div>
-            <h3 class="text-2xl font-black text-[#1F2022]">${escapeHtml(p.name)}</h3>
-          </div>
-          <button onclick="closeDetailsModal()" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] p-1.5 text-[#52555A] hover:text-[#1F2022]">✕</button>
-        </div>
-
-        <div class="mt-5 grid grid-cols-2 sm:grid-cols-3 gap-3">
-          <div class="rounded-xl border border-[#D5D0C5] bg-[#F5F3EE] p-3">
-            <div class="text-[11px] font-bold text-[#52555A]">مدة الاستمرار</div>
-            <div class="text-sm font-black text-[#1F2022] mt-0.5">${escapeHtml(p.duration || '—')}</div>
-          </div>
-          <div class="rounded-xl border border-[#D5D0C5] bg-[#F5F3EE] p-3">
-            <div class="text-[11px] font-bold text-[#52555A]">الخسارة التقريبية</div>
-            <div class="text-sm font-black text-[#9E3B33] mt-0.5">${formatEgp(p.lossEgp)}</div>
-          </div>
-          <div class="col-span-2 sm:col-span-1 rounded-xl border border-[#D5D0C5] bg-[#F5F3EE] p-3">
-            <div class="text-[11px] font-bold text-[#52555A]">الكاتب</div>
-            <div class="text-sm font-black text-[#2D4A3E] mt-0.5">${escapeHtml(p.authorName || 'مشارك')}</div>
-          </div>
-        </div>
-
-        <div class="mt-5 rounded-xl border-r-4 border-[#9E3B33] bg-[#F9ECEA]/70 p-4">
-          <div class="text-xs font-black text-[#9E3B33] mb-1">الدرس الأهم</div>
-          <div class="text-sm sm:text-base font-bold text-[#1F2022]">${escapeHtml(p.lesson)}</div>
-        </div>
-
-        <div class="mt-5 space-y-2">
-          <div class="text-xs font-black text-[#1F2022]">تفاصيل التجربة</div>
-          <p class="text-sm text-[#52555A] leading-relaxed whitespace-pre-line">${escapeHtml(p.details)}</p>
-        </div>
-      `;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    };
-
-    window.closeDetailsModal = function () {
-      const modal = document.getElementById('details-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
-    window.openAuthModal = function (mode = 'login') {
-      setAuthMode(mode);
-      document.getElementById('auth-error').classList.add('hidden');
-      const modal = document.getElementById('auth-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    };
-
-    window.closeAuthModal = function () {
-      const modal = document.getElementById('auth-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
-    window.setAuthMode = function (mode) {
-      authMode = mode;
-      const isReg = mode === 'register';
-      document.getElementById('auth-modal-title').textContent = isReg ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
-      document.getElementById('field-name').classList.toggle('hidden', !isReg);
-      document.getElementById('auth-submit-btn').textContent = isReg ? 'إنشاء الحساب' : 'دخول';
-      document.getElementById('btn-mode-login').className = isReg
-        ? 'rounded-lg py-2 text-xs font-bold text-[#52555A] hover:text-[#1F2022] transition'
-        : 'rounded-lg bg-white py-2 text-xs font-bold text-[#1F2022] shadow-xs transition';
-      document.getElementById('btn-mode-register').className = isReg
-        ? 'rounded-lg bg-white py-2 text-xs font-bold text-[#1F2022] shadow-xs transition'
-        : 'rounded-lg py-2 text-xs font-bold text-[#52555A] hover:text-[#1F2022] transition';
-    };
-
-    window.handleAuthSubmit = async function (e) {
-      e.preventDefault();
-      const errEl = document.getElementById('auth-error');
-      errEl.classList.add('hidden');
-      const email = document.getElementById('auth-email').value.trim();
-      const pass = document.getElementById('auth-password').value;
-      const name = document.getElementById('auth-name').value.trim();
-
-      if (isLocalMode || !auth) {
-        currentUser = { uid: 'local-' + btoa(email).slice(0, 10), email, displayName: name || email.split('@')[0], isAnonymous: false };
-        updateAuthUI(currentUser);
-        closeAuthModal();
-        showToast('تم تسجيل الدخول محلياً');
-        return;
-      }
-
-      try {
-        if (authMode === 'register') {
-          const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          if (name) await updateProfile(cred.user, { displayName: name });
-        } else {
-          await signInWithEmailAndPassword(auth, email, pass);
-        }
-        closeAuthModal();
-        showToast('تم تسجيل الدخول بنجاح');
-      } catch (err) {
-        errEl.textContent = err?.message || 'تعذر تسجيل الدخول';
-        errEl.classList.remove('hidden');
-      }
-    };
-
-    window.handleGoogleLogin = async function () {
-      if (isLocalMode || !auth) {
-        currentUser = { uid: 'local-google', email: 'google@local.test', displayName: 'حساب جوجل (محلي)', isAnonymous: false };
-        updateAuthUI(currentUser);
-        closeAuthModal();
-        return;
-      }
-      try {
-        const provider = new GoogleAuthProvider();
-        await signInWithPopup(auth, provider);
-        closeAuthModal();
-        showToast('تم تسجيل الدخول عبر جوجل');
-      } catch (err) {
-        showToast(err?.message || 'تعذر الدخول عبر جوجل', 'error');
-      }
-    };
-
-    window.handleGuestLogin = async function () {
-      if (isLocalMode || !auth) {
-        currentUser = { uid: 'guest-' + Date.now(), displayName: 'زائر', isAnonymous: true };
-        updateAuthUI(currentUser);
-        closeAuthModal();
-        return;
-      }
-      try {
-        await signInAnonymously(auth);
-        closeAuthModal();
-        showToast('تم الدخول كزائر');
-      } catch (err) {
-        showToast('تعذر الدخول كزائر', 'error');
-      }
-    };
-
-    window.handleLogout = async function () {
-      isFirestoreAdmin = false;
-      isAdminUnlocked = false;
-      if (!isLocalMode && auth) {
-        try { await signOut(auth); } catch {}
-      }
-      currentUser = null;
-      updateAuthUI(null);
-      syncAdminGateUI();
-      showToast('تم تسجيل الخروج');
-    };
-
-    window.openProjectModal = function () {
-      document.getElementById('project-modal-title').textContent = 'وثّق تجربة مشروعك';
-      document.getElementById('project-submit-btn').textContent = 'حفظ وإرسال للمراجعة';
-      document.getElementById('project-form').reset();
-      document.getElementById('p-id').value = '';
-      const modal = document.getElementById('project-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    };
-
-    window.openEditProjectModal = function (id) {
-      const p = allProjects.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById('project-modal-title').textContent = 'تعديل تقرير المشروع';
-      document.getElementById('project-submit-btn').textContent = 'حفظ التعديلات';
-      document.getElementById('p-id').value = p.id;
-      document.getElementById('p-name').value = p.name || '';
-      document.getElementById('p-category').value = p.category || 'متجر إلكتروني';
-      document.getElementById('p-duration').value = p.duration || '';
-      document.getElementById('p-loss').value = p.lossEgp ?? 0;
-      document.getElementById('p-reason').value = p.reason || 'تسويق ضعيف';
-      document.getElementById('p-lesson').value = p.lesson || '';
-      document.getElementById('p-details').value = p.details || '';
-      const modal = document.getElementById('project-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    };
-
-    window.closeProjectModal = function () {
-      const modal = document.getElementById('project-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
-    window.handleProjectSubmit = async function (e) {
-      e.preventDefault();
-      const id = document.getElementById('p-id').value.trim();
-      const name = document.getElementById('p-name').value.trim();
-      const category = document.getElementById('p-category').value;
-      const duration = document.getElementById('p-duration').value.trim();
-      const lossEgp = Number(document.getElementById('p-loss').value) || 0;
-      const reason = document.getElementById('p-reason').value;
-      const lesson = document.getElementById('p-lesson').value.trim();
-      const details = document.getElementById('p-details').value.trim();
-
-      const mod = checkProfanityBot([name, lesson, details]);
-      if (mod.flagged) {
-        showToast(`تم رفض الإرسال: ${mod.reason}`, 'error');
-        return;
-      }
-
-      if (!currentUser && !isLocalMode && auth) {
-        try {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        } catch {
-          showToast('سجّل دخولك أولاً لتوثيق التجربة', 'error');
-          return;
-        }
-      }
-
-      const authorId = currentUser?.uid || 'local-user';
-      const authorName = currentUser?.displayName || currentUser?.email?.split('@')[0] || 'مشارك';
-
-      if (isLocalMode || !db) {
-        if (id) {
-          allProjects = allProjects.map(p => p.id === id ? { ...p, name, category, duration, lossEgp, reason, lesson, details } : p);
-          saveLocalProjects(allProjects);
-          showToast('تم تحديث التقرير محلياً');
-        } else {
-          const newItem = {
-            id: 'local-' + Date.now(),
-            name, category, duration, lossEgp, reason, lesson, details,
-            status: 'pending',
-            upvotes: 0,
-            upvotedBy: [],
-            authorId, authorName,
-            createdAt: Date.now()
-          };
-          allProjects.unshift(newItem);
-          saveLocalProjects(allProjects);
-          showToast('تم إرسال التجربة لصفحة الأدمن للمراجعة');
-        }
-        closeProjectModal();
-        applyFilters();
-        return;
-      }
-
-      try {
-        if (id) {
-          const existing = allProjects.find(p => p.id === id);
-          await updateDoc(doc(getPublicCollectionRef(), id), {
-            name, category, duration, lossEgp, reason, lesson, details,
-            status: existing?.status || 'pending'
-          });
-          showToast('تم تحديث التقرير');
-        } else {
-          await addDoc(getPublicCollectionRef(), {
-            name, category, duration, lossEgp, reason, lesson, details,
-            status: 'pending',
-            upvotes: 0,
-            upvotedBy: [],
-            authorId, authorName,
-            createdAt: Date.now()
-          });
-          showToast('تم إرسال التجربة لصفحة الأدمن للمراجعة');
-        }
-        closeProjectModal();
-      } catch (err) {
-        showToast(err?.message || 'تعذر حفظ التقرير', 'error');
-      }
-    };
-
-    window.toggleUpvote = async function (id) {
-      const uid = currentUser?.uid || 'anon-local';
-      const p = allProjects.find(x => x.id === id);
-      if (!p) return;
-      const list = Array.isArray(p.upvotedBy) ? [...p.upvotedBy] : [];
-      const exists = list.includes(uid);
-      const nextList = exists ? list.filter(x => x !== uid) : [...list, uid];
-      const nextVotes = Math.max(0, (Number(p.upvotes) || 0) + (exists ? -1 : 1));
-
-      if (isLocalMode || !db) {
-        allProjects = allProjects.map(x => x.id === id ? { ...x, upvotedBy: nextList, upvotes: nextVotes } : x);
-        saveLocalProjects(allProjects);
-        applyFilters();
-        return;
-      }
-      try {
-        await updateDoc(doc(getPublicCollectionRef(), id), { upvotedBy: nextList, upvotes: nextVotes });
-      } catch {}
-    };
-
-    window.askDeleteProject = function (id) {
-      pendingDeleteId = id;
-      const modal = document.getElementById('delete-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    };
-
-    window.closeDeleteModal = function () {
-      pendingDeleteId = null;
-      const modal = document.getElementById('delete-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
-    window.confirmDeleteProject = async function () {
-      if (!pendingDeleteId) return;
-      const id = pendingDeleteId;
-      closeDeleteModal();
-
-      if (isLocalMode || !db) {
-        allProjects = allProjects.filter(x => x.id !== id);
-        saveLocalProjects(allProjects);
-        applyFilters();
-        renderAdminPendingList();
-        showToast('تم حذف التقرير');
-        return;
-      }
-      try {
-        await deleteDoc(doc(getPublicCollectionRef(), id));
-        showToast('تم حذف التقرير');
-      } catch (err) {
-        showToast(err?.message || 'تعذر حذف التقرير', 'error');
-      }
-    };
-
-    window.openAdminModal = async function () {
-      const modal = document.getElementById('admin-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      if (!isLocalMode && currentUser && !currentUser.isAnonymous) {
-        await checkIsFirestoreAdmin(currentUser);
-      }
-      syncAdminGateUI();
-    };
-
-    window.closeAdminModal = function () {
-      const modal = document.getElementById('admin-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
-    window.unlockAdminPage = function () {
-      showToast('دخول الأدمن يعتمد على مجموعة admins في Firestore فقط.', 'error');
-    };
-
-    window.lockAdminPage = function () {
-      isAdminUnlocked = false;
-      document.getElementById('admin-auth-gate').classList.remove('hidden');
-      document.getElementById('admin-panel-body').classList.add('hidden');
-    };
-
-    function renderAdminPendingList() {
-      const pending = allProjects.filter(p => p.status === 'pending');
-      document.getElementById('admin-pending-count').textContent = pending.length;
+    function renderAdminList(pending) {
       const listEl = document.getElementById('admin-pending-list');
-
-      if (pending.length === 0) {
-        listEl.innerHTML = `<div class="rounded-xl border border-[#D5D0C5] bg-white p-6 text-center text-xs font-bold text-[#52555A]">لا توجد تجارب معلقة حالياً.</div>`;
+      if (!pending.length) {
+        listEl.innerHTML = `<div class="rounded-xl border border-dashed border-[#C2BCB0] bg-white p-8 text-center text-xs font-bold text-[#52555A]">لا توجد تجارب بانتظار المراجعة حالياً.</div>`;
         return;
       }
-
       listEl.innerHTML = pending.map(p => `
         <div class="rounded-xl border border-[#D5D0C5] bg-white p-4 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="text-sm font-black text-[#1F2022]">${escapeHtml(p.name)}</span>
-              <span class="mr-2 rounded bg-[#EAE7E1] px-2 py-0.5 text-[10px] font-bold text-[#52555A]">${escapeHtml(p.category || '')}</span>
-              <span class="mr-1 rounded bg-[#F9ECEA] px-2 py-0.5 text-[10px] font-bold text-[#9E3B33]">${escapeHtml(p.reason || '')}</span>
-            </div>
-            <span class="text-xs font-bold text-[#9E3B33]">${formatEgp(p.lossEgp)}</span>
+            <div class="font-black text-sm text-[#1F2022]">${escapeHtml(p.name)}</div>
+            <span class="text-[11px] font-bold text-[#52555A]">${escapeHtml(p.category)} • ${escapeHtml(p.reason)}</span>
           </div>
-          <p class="text-xs font-bold text-[#1F2022]">الدرس: ${escapeHtml(p.lesson)}</p>
+          <p class="text-xs font-bold text-[#9E3B33]">"${escapeHtml(p.lesson)}"</p>
           <p class="text-xs text-[#52555A]">${escapeHtml(p.details)}</p>
           <div class="flex items-center gap-2 pt-1">
             <button onclick="approveProject('${p.id}')" class="rounded-lg bg-[#2D4A3E] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#233A31]">موافقة ونشر</button>
-            <button onclick="askDeleteProject('${p.id}')" class="rounded-lg bg-[#9E3B33] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#843029]">رفض وحذف</button>
+            <button onclick="openDeleteModal('${p.id}')" class="rounded-lg border border-[#9E3B33]/30 bg-[#F9ECEA] px-3.5 py-1.5 text-xs font-bold text-[#9E3B33]">رفض وحذف</button>
           </div>
         </div>
       `).join('');
     }
 
-    window.approveProject = async function (id) {
-      if (!isFirestoreAdmin || isLocalMode) {
-        showToast('الموافقة متاحة لحساب الأدمن في Firestore فقط.', 'error');
-        return;
+    // Modal Controls
+    window.openInfoModal = function openInfoModal(type) {
+      const title = document.getElementById('info-modal-title');
+      const body = document.getElementById('info-modal-body');
+      if (type === 'contact') {
+        title.textContent = 'تواصل معنا / طلب إعلان';
+        body.innerHTML = `
+          <p>للاستفسارات، اقتراحات التطوير، أو حجز مساحة رعاية/إعلان في الموقع:</p>
+          <p class="font-bold text-[#1F2022]">البريد الإلكتروني: contact@mashare3-matet.example</p>
+        `;
+      } else if (type === 'privacy') {
+        title.textContent = 'سياسة الخصوصية';
+        body.innerHTML = `
+          <p>نحترم خصوصيتك. تُستخدم بيانات تسجيل الدخول فقط لإدارة تجاربك داخل الأرشيف ولا يتم بيعها أو مشاركتها مع أي طرف ثالث.</p>
+        `;
+      } else {
+        title.textContent = 'الشروط والأحكام';
+        body.innerHTML = `
+          <p>التقارير المنشورة تعبّر عن تجارب أصحابها لأغراض التعلم المجتمعي. يُمنع نشر أي محتوى مسيء أو مضلل.</p>
+        `;
       }
+      document.getElementById('info-modal').classList.remove('hidden');
+      document.getElementById('info-modal').classList.add('flex');
+    };
+
+    window.closeInfoModal = function closeInfoModal() {
+      document.getElementById('info-modal').classList.add('hidden');
+      document.getElementById('info-modal').classList.remove('flex');
+    };
+
+    window.openAuthModal = function openAuthModal(mode = 'login') {
+      setAuthMode(mode);
+      document.getElementById('auth-error').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('hidden');
+      document.getElementById('auth-modal').classList.add('flex');
+    };
+
+    window.closeAuthModal = function closeAuthModal() {
+      document.getElementById('auth-modal').classList.add('hidden');
+      document.getElementById('auth-modal').classList.remove('flex');
+    };
+
+    window.setAuthMode = function setAuthMode(mode) {
+      authMode = mode;
+      const isLogin = mode === 'login';
+      document.getElementById('auth-modal-title').textContent = isLogin ? 'تسجيل الدخول' : 'إنشاء حساب جديد';
+      document.getElementById('auth-submit-btn').textContent = isLogin ? 'دخول' : 'إنشاء الحساب';
+      document.getElementById('field-name').classList.toggle('hidden', isLogin);
+      document.getElementById('btn-mode-login').className = isLogin
+        ? 'rounded-lg bg-white py-2 text-xs font-bold text-[#1F2022] shadow-xs transition'
+        : 'rounded-lg py-2 text-xs font-bold text-[#52555A] hover:text-[#1F2022] transition';
+      document.getElementById('btn-mode-register').className = !isLogin
+        ? 'rounded-lg bg-white py-2 text-xs font-bold text-[#1F2022] shadow-xs transition'
+        : 'rounded-lg py-2 text-xs font-bold text-[#52555A] hover:text-[#1F2022] transition';
+    };
+
+    window.handleAuthSubmit = async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const errEl = document.getElementById('auth-error');
+      errEl.classList.add('hidden');
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const displayName = document.getElementById('auth-name').value.trim();
+
       try {
-        await updateDoc(doc(getPublicCollectionRef(), id), { status: 'approved' });
-        showToast('تمت الموافقة ونشر التجربة');
+        if (authMode === 'login') {
+          await signInWithEmailAndPassword(auth, email, password);
+          showToast('تم تسجيل الدخول بنجاح');
+        } else {
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (displayName) {
+            await updateProfile(cred.user, { displayName });
+          }
+          showToast('تم إنشاء الحساب بنجاح');
+        }
+        closeAuthModal();
       } catch (err) {
-        showToast(err?.message || 'تعذر اعتماد التجربة', 'error');
+        errEl.textContent = formatAuthError(err);
+        errEl.classList.remove('hidden');
       }
     };
 
-    async function boot() {
+    window.handleGoogleLogin = async function handleGoogleLogin() {
       try {
-        app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        onAuthStateChanged(auth, async (user) => {
-          currentUser = user;
-          updateAuthUI(user);
-          const prevAdmin = isFirestoreAdmin;
-          if (user && !user.isAnonymous) {
-            await checkIsFirestoreAdmin(user);
-          } else {
-            isFirestoreAdmin = false;
-            isAdminUnlocked = false;
-          }
-          if (!isLocalMode && prevAdmin !== isFirestoreAdmin) {
-            subscribeToProjects();
-          }
-          syncAdminGateUI();
-          applyFilters();
-        });
-
-        subscribeToProjects();
+        await signInWithPopup(auth, new GoogleAuthProvider());
+        closeAuthModal();
+        showToast('تم تسجيل الدخول عبر Google');
       } catch (err) {
-        console.warn('[Init]', err);
-        switchToLocalMode(err?.code || 'init-error');
+        const errEl = document.getElementById('auth-error');
+        errEl.textContent = formatAuthError(err);
+        errEl.classList.remove('hidden');
       }
-    }
+    };
 
-    boot();
+    window.handleGuestLogin = async function handleGuestLogin() {
+      try {
+        await signInAnonymously(auth);
+        closeAuthModal();
+        showToast('تم الدخول كزائر مؤقت');
+      } catch (err) {
+        showToast(formatAuthError(err), true);
+      }
+    };
+
+    window.handleLogout = async function handleLogout() {
+      await signOut(auth);
+      showToast('تم تسجيل الخروج');
+    };
+
+    window.openProjectModal = function openProjectModal() {
+      if (!currentUser) {
+        openAuthModal('login');
+        showToast('سجّل دخولك أولاً لتوثيق مشروعك', true);
+        return;
+      }
+      document.getElementById('project-form').reset();
+      document.getElementById('p-id').value = '';
+      document.getElementById('project-modal').classList.remove('hidden');
+      document.getElementById('project-modal').classList.add('flex');
+    };
+
+    window.closeProjectModal = function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.getElementById('project-modal').classList.remove('flex');
+    };
+
+    window.handleProjectSubmit = async function handleProjectSubmit(e) {
+      e.preventDefault();
+      if (!currentUser) {
+        showToast('يجب تسجيل الدخول أولاً', true);
+        return;
+      }
+
+      const payload = {
+        name: document.getElementById('p-name').value.trim(),
+        category: document.getElementById('p-category').value,
+        duration: document.getElementById('p-duration').value.trim(),
+        lossEgp: Number(document.getElementById('p-loss').value) || 0,
+        reason: document.getElementById('p-reason').value,
+        lesson: document.getElementById('p-lesson').value.trim(),
+        details: document.getElementById('p-details').value.trim(),
+        status: 'pending',
+        upvotes: 0,
+        upvotedBy: [],
+        authorId: currentUser.uid,
+        authorName: currentUser.displayName || 'مستخدم',
+        createdAt: Date.now()
+      };
+
+      if (checkProfanity([payload.name, payload.lesson, payload.details])) {
+        showToast('تم رفض النص لاحتوائه على ألفاظ غير لائقة', true);
+        return;
+      }
+
+      try {
+        if (isLocalMode) {
+          allProjects.unshift({ id: 'local-' + Date.now(), ...payload });
+          saveLocalProjects(allProjects);
+          renderAll();
+        } else {
+          await addDoc(collection(db, ...COLLECTION_PATH), payload);
+        }
+        closeProjectModal();
+        showToast('تم إرسال التجربة للمراجعة في صفحة الأدمن');
+      } catch (err) {
+        showToast(err?.message || 'حدث خطأ أثناء الحفظ', true);
+      }
+    };
+
+    window.openDetailsModal = function openDetailsModal(id) {
+      const p = allProjects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('details-content').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-start justify-between gap-3 border-b border-[#D5D0C5] pb-3">
+            <div>
+              <h3 class="text-xl font-black text-[#1F2022]">${escapeHtml(p.name)}</h3>
+              <p class="mt-1 text-xs font-bold text-[#52555A]">${escapeHtml(p.category)} • ${escapeHtml(p.duration)} • ${escapeHtml(p.reason)}</p>
+            </div>
+            <button onclick="closeDetailsModal()" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] p-1.5 text-[#52555A]">✕</button>
+          </div>
+          <div class="rounded-xl border-r-4 border-[#9E3B33] bg-[#F9ECEA] p-3.5 text-sm font-bold text-[#1F2022]">
+            "${escapeHtml(p.lesson)}"
+          </div>
+          <p class="text-sm text-[#52555A] leading-relaxed whitespace-pre-line">${escapeHtml(p.details)}</p>
+          <div class="flex items-center justify-between border-t border-[#D5D0C5] pt-3 text-xs font-bold">
+            <span class="text-[#9E3B33]">الخسارة التقريبية: ${(Number(p.lossEgp) || 0).toLocaleString('ar-EG')} ج.م</span>
+            <span class="text-[#52555A]">بواسطة: ${escapeHtml(p.authorName || 'مستخدم')}</span>
+          </div>
+        </div>
+      `;
+      document.getElementById('details-modal').classList.remove('hidden');
+      document.getElementById('details-modal').classList.add('flex');
+    };
+
+    window.closeDetailsModal = function closeDetailsModal() {
+      document.getElementById('details-modal').classList.add('hidden');
+      document.getElementById('details-modal').classList.remove('flex');
+    };
+
+    window.openDeleteModal = function openDeleteModal(id) {
+      pendingDeleteId = id;
+      document.getElementById('delete-modal').classList.remove('hidden');
+      document.getElementById('delete-modal').classList.add('flex');
+    };
+
+    window.closeDeleteModal = function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+      document.getElementById('delete-modal').classList.remove('flex');
+    };
+
+    window.confirmDeleteProject = async function confirmDeleteProject() {
+      if (!pendingDeleteId) return;
+      try {
+        if (isLocalMode) {
+          allProjects = allProjects.filter(p => p.id !== pendingDeleteId);
+          saveLocalProjects(allProjects);
+          renderAll();
+        } else {
+          await deleteDoc(doc(db, ...COLLECTION_PATH, pendingDeleteId));
+        }
+        showToast('تم حذف التقرير');
+      } catch (err) {
+        showToast('ليس لديك صلاحية لحذف هذا التقرير', true);
+      } finally {
+        closeDeleteModal();
+      }
+    };
+
+    window.openAdminModal = async function openAdminModal() {
+      const gate = document.getElementById('admin-auth-gate');
+      const body = document.getElementById('admin-panel-body');
+      const msg = document.getElementById('admin-gate-msg');
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.getElementById('admin-modal').classList.add('flex');
+
+      if (!currentUser) {
+        gate.classList.remove('hidden');
+        body.classList.add('hidden');
+        msg.textContent = 'سجّل دخولك أولاً بحساب الأدمن.';
+        return;
+      }
+
+      const ok = await checkAdminStatus(currentUser);
+      if (ok) {
+        gate.classList.add('hidden');
+        body.classList.remove('hidden');
+      } else {
+        gate.classList.remove('hidden');
+        body.classList.add('hidden');
+        msg.textContent = `هذا الحساب غير مسجل كأدمن في مجموعة admins (UID: ${currentUser.uid}).`;
+      }
+    };
+
+    window.closeAdminModal = function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+      document.getElementById('admin-modal').classList.remove('flex');
+    };
+
+    window.approveProject = async function approveProject(id) {
+      try {
+        if (isLocalMode) {
+          allProjects = allProjects.map(p => p.id === id ? { ...p, status: 'approved' } : p);
+          saveLocalProjects(allProjects);
+          renderAll();
+        } else {
+          await updateDoc(doc(db, ...COLLECTION_PATH, id), { status: 'approved' });
+        }
+        showToast('تمت الموافقة ونشر التجربة');
+      } catch {
+        showToast('تعذر النشر — تحقق من صلاحية الأدمن', true);
+      }
+    };
+
+    // Init Firebase
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+
+      onAuthStateChanged(auth, async (user) => {
+        currentUser = user;
+        document.getElementById('auth-logged-out').classList.toggle('hidden', !!user);
+        document.getElementById('auth-logged-in').classList.toggle('hidden', !user);
+        document.getElementById('auth-logged-in').classList.toggle('flex', !!user);
+        if (user) {
+          document.getElementById('user-display-name').textContent = user.displayName || user.email || 'زائر';
+        }
+        await checkAdminStatus(user);
+        subscribeToProjects();
+      });
+    } catch (err) {
+      console.error(err);
+      activateLocalMode('init-error');
+    }
   </script>
 </body>
 </html>
