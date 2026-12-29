@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أرشيف مشاريع ماتت | Post-Mortem Archive</title>
+  <!-- Google Fonts: Cairo -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            warm: {
+              bg: '#EAE7E1',
+              surface: '#F5F3EE',
+              card: '#FFFFFF',
+              border: '#D5D0C5',
+              ink: '#1F2022',
+              muted: '#52555A',
+              accent: '#9E3B33',
+              accentHover: '#843029',
+              olive: '#2D4A3E',
+              oliveLight: '#E8EFEA',
+              accentLight: '#F9ECEA',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #EAE7E1;
+      color: #1F2022;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(158, 59, 51, 0.04) 0%, transparent 38%),
+        radial-gradient(circle at 88% 85%, rgba(45, 74, 62, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    .warm-card {
+      background-color: #F5F3EE;
+      border: 1px solid #D5D0C5;
+      box-shadow: 0 2px 10px rgba(31, 32, 34, 0.035);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .warm-card:hover {
+      background-color: #FFFFFF;
+      transform: translateY(-2px);
+      border-color: #C2BCB0;
+      box-shadow: 0 10px 26px -12px rgba(31, 32, 34, 0.12);
+    }
+
+    .soft-input {
+      background-color: #FFFFFF;
+      border: 1px solid #D5D0C5;
+      color: #1F2022;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .soft-input:focus {
+      outline: none;
+      border-color: #9E3B33;
+      box-shadow: 0 0 0 3px rgba(158, 59, 51, 0.12);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeInUp 0.25s ease forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#9E3B33]/15 selection:text-[#9E3B33]">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 z-50 hidden items-center gap-3 rounded-xl border border-[#2D4A3E]/25 bg-[#FFFFFF] px-4 py-3 text-xs sm:text-sm font-bold text-[#1F2022] shadow-xl max-w-md">
+    <span id="toast-dot" class="h-2.5 w-2.5 rounded-full bg-[#2D4A3E] shrink-0"></span>
+    <span id="toast-msg" class="break-words">تمت العملية بنجاح</span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-[#D5D0C5] bg-[#EAE7E1]/95 backdrop-blur-md">
+    <div class="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5 py-2.5 sm:py-3.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl border border-[#9E3B33]/30 bg-[#F9ECEA] text-[#9E3B33] shrink-0">
+            <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 12h4" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <h1 class="text-base sm:text-xl font-black tracking-tight text-[#1F2022] truncate">أرشيف مشاريع ماتت</h1>
+              <span class="hidden md:inline-block rounded-md border border-[#D5D0C5] bg-[#F5F3EE] px-2 py-0.5 text-[10px] font-bold text-[#52555A] shrink-0">Post-Mortem</span>
+            </div>
+            <p class="text-[10px] sm:text-xs font-medium text-[#52555A] truncate">نتعلم من الأخطاء الحقيقية بدون تجميل</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2.5 w-full sm:w-auto justify-start sm:justify-end">
+          <div id="auth-logged-out" class="flex items-center gap-1.5 sm:gap-2">
+            <button onclick="openAuthModal('login')" class="rounded-xl border border-[#D5D0C5] bg-[#F5F3EE] px-3 sm:px-4 py-2 text-[11px] sm:text-sm font-bold text-[#1F2022] hover:bg-white hover:border-[#9E3B33]/50 transition whitespace-nowrap">
+              تسجيل الدخول
+            </button>
+          </div>
+
+          <div id="auth-logged-in" class="hidden items-center gap-1.5 sm:gap-2 min-w-0">
+            <div class="flex items-center gap-1.5 rounded-xl border border-[#D5D0C5] bg-[#F5F3EE] px-2.5 py-1.5 max-w-[130px] sm:max-w-[160px]">
+              <span class="h-2 w-2 rounded-full bg-[#2D4A3E] shrink-0"></span>
+              <span id="user-display-name" class="text-[11px] sm:text-xs font-bold text-[#1F2022] truncate">مستخدم</span>
+            </div>
+            <button onclick="handleLogout()" class="rounded-xl border border-[#D5D0C5] bg-[#F5F3EE] px-2.5 sm:px-3 py-2 text-[11px] sm:text-xs font-bold text-[#9E3B33] hover:bg-[#F9ECEA] transition whitespace-nowrap" title="تسجيل الخروج">
+              خروج
+            </button>
+          </div>
+
+          <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 rounded-xl border border-[#2D4A3E]/35 bg-[#E8EFEA] px-3 sm:px-3.5 py-2 text-[11px] sm:text-sm font-bold text-[#2D4A3E] hover:bg-[#DCE7DF] transition whitespace-nowrap">
+            <span>صفحة الأدمن</span>
+            <span id="pending-badge" class="rounded-full bg-[#9E3B33] px-1.5 py-0.5 text-[10px] font-black text-white">0</span>
+          </button>
+
+          <button onclick="openProjectModal()" class="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#9E3B33] px-3 sm:px-4 py-2 text-[11px] sm:text-sm font-bold text-white shadow-sm hover:bg-[#843029] transition whitespace-nowrap flex-1 xs:flex-initial sm:flex-initial">
+            <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>وثّق تجربة مشروعك</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="flex-1 mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-5 sm:space-y-7">
+
+    <!-- Hero & Live Stats Banner -->
+    <section class="rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-4 sm:p-8 shadow-sm">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 sm:gap-6">
+        <div class="max-w-2xl space-y-2 sm:space-y-2.5">
+          <div class="inline-flex items-center gap-2 rounded-full border border-[#2D4A3E]/25 bg-[#E8EFEA] px-3 py-1 text-[11px] sm:text-xs font-bold text-[#2D4A3E]">
+            <svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+            </svg>
+            قاعدة بيانات عربية مفتوحة للدروس المستفادة
+          </div>
+          <h2 class="text-xl sm:text-3xl font-black text-[#1F2022] leading-snug">
+            كل مشروع يُغلق يترك <span class="text-[#9E3B33]">درساً يوفّر على غيره</span> آلاف الجنيهات.
+          </h2>
+          <p class="text-xs sm:text-base text-[#52555A] leading-relaxed">
+            استكشف تقارير الإغلاق (Post-Mortems) لمتاجر وقنوات وتطبيقات عربية حقيقية، مع الرقم التقريبي للخسارة والسبب الجذري وراء التوقف.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 sm:gap-3 shrink-0 w-full lg:w-auto">
+          <div class="rounded-xl border border-[#D5D0C5] bg-white px-2.5 sm:px-5 py-3 text-center">
+            <div id="stat-count" class="text-lg sm:text-2xl font-black text-[#1F2022]">0</div>
+            <div class="text-[10px] sm:text-[11px] font-bold text-[#52555A]">مشروع موثّق</div>
+          </div>
+          <div class="rounded-xl border border-[#D5D0C5] bg-white px-2.5 sm:px-5 py-3 text-center">
+            <div id="stat-losses" class="text-sm sm:text-2xl font-black text-[#9E3B33] break-words">0 ج.م</div>
+            <div class="text-[10px] sm:text-[11px] font-bold text-[#52555A]">إجمالي الخسائر</div>
+          </div>
+          <div class="rounded-xl border border-[#D5D0C5] bg-white px-2.5 sm:px-5 py-3 text-center">
+            <div id="stat-top-reason" class="text-xs sm:text-base font-black text-[#2D4A3E] leading-tight pt-0.5 sm:pt-1 truncate">—</div>
+            <div class="text-[10px] sm:text-[11px] font-bold text-[#52555A] mt-0.5">أشهر سبب</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 sm:mt-6 border-t border-[#D5D0C5] pt-4 sm:pt-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <span class="text-xs font-bold text-[#52555A]">توزيع أبرز أسباب الإغلاق في الأرشيف</span>
+          <span id="sync-status" class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#2D4A3E]">
+            <span class="h-2 w-2 rounded-full bg-[#2D4A3E] animate-pulse"></span>
+            جاري الاتصال بالخادم...
+          </span>
+        </div>
+        <div id="reason-chart" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Search & Filters Bar -->
+    <section class="grid grid-cols-1 md:grid-cols-12 gap-2.5 sm:gap-3">
+      <div class="relative md:col-span-6">
+        <svg class="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52555A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          id="search-input"
+          type="text"
+          oninput="applyFilters()"
+          placeholder="ابحث باسم المشروع، الدرس، أو التفاصيل..."
+          class="soft-input w-full rounded-xl py-2.5 pr-10 pl-4 text-xs sm:text-sm placeholder-[#8A8D93]"
+        />
+      </div>
+
+      <select id="filter-category" onchange="applyFilters()" class="soft-input md:col-span-3 rounded-xl px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold">
+        <option value="الكل">كل التصنيفات</option>
+        <option value="متجر إلكتروني">متجر إلكتروني</option>
+        <option value="مطعم أو كافيه">مطعم أو كافيه</option>
+        <option value="تطبيق/موقع">تطبيق/موقع</option>
+        <option value="SaaS / برمجيات">SaaS / برمجيات</option>
+        <option value="قناة يوتيوب">قناة يوتيوب</option>
+        <option value="صناعة محتوى / بودكاست">صناعة محتوى / بودكاست</option>
+        <option value="مشروع محلي">مشروع محلي</option>
+        <option value="فريلانس/خدمة">فريلانس/خدمة</option>
+        <option value="وكالة تسويق">وكالة تسويق</option>
+        <option value="دورة أو منصة تعليمية">دورة أو منصة تعليمية</option>
+        <option value="دروبشيبينج">دروبشيبينج</option>
+        <option value="براند ملابس">براند ملابس</option>
+        <option value="ألعاب / ترفيه">ألعاب / ترفيه</option>
+        <option value="صناعة يدوية">صناعة يدوية</option>
+        <option value="عقارات / وساطة">عقارات / وساطة</option>
+        <option value="ذكاء اصطناعي">ذكاء اصطناعي</option>
+        <option value="أخرى">أخرى</option>
+      </select>
+
+      <select id="filter-reason" onchange="applyFilters()" class="soft-input md:col-span-3 rounded-xl px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold">
+        <option value="الكل">كل أسباب الفشل</option>
+        <option value="تسويق ضعيف">تسويق ضعيف</option>
+        <option value="نفاد الميزانية">نفاد الميزانية</option>
+        <option value="منتج غير مطلوب">منتج غير مطلوب</option>
+        <option value="مشاكل تقنية">مشاكل تقنية</option>
+        <option value="فقدان الشغف">فقدان الشغف</option>
+        <option value="خلاف بين الشركاء">خلاف بين الشركاء</option>
+        <option value="تسعير خاطئ">تسعير خاطئ</option>
+        <option value="منافسة شرسة">منافسة شرسة</option>
+        <option value="سوء إدارة المخزون">سوء إدارة المخزون</option>
+        <option value="توسع سريع ومبكر">توسع سريع ومبكر</option>
+        <option value="مشاكل في التوصيل/الشحن">مشاكل في التوصيل/الشحن</option>
+        <option value="قلة الخبرة في المجال">قلة الخبرة في المجال</option>
+        <option value="اعتماد على مصدر دخل واحد">اعتماد على مصدر دخل واحد</option>
+        <option value="عوائق قانونية أو تراخيص">عوائق قانونية أو تراخيص</option>
+        <option value="خدمة عملاء سيئة">خدمة عملاء سيئة</option>
+        <option value="احتراق نفسي وضغط عمل">احتراق نفسي وضغط عمل</option>
+        <option value="تغيّر السوق أو التضخم">تغيّر السوق أو التضخم</option>
+        <option value="سوء اختيار الموردين">سوء اختيار الموردين</option>
+        <option value="إطلاق متأخر جداً">إطلاق متأخر جداً</option>
+        <option value="سوء اختيار الموقع الجغرافي">سوء اختيار الموقع الجغرافي</option>
+      </select>
+    </section>
+
+    <!-- Projects Grid -->
+    <section id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+      <div class="col-span-full rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-12 text-center text-sm font-bold text-[#52555A]">
+        جاري تحميل تقارير الأرشيف...
+      </div>
+    </section>
+
+    <!-- Empty State -->
+    <section id="empty-state" class="hidden rounded-2xl border border-dashed border-[#C2BCB0] bg-[#F5F3EE] p-12 text-center">
+      <h3 class="text-base font-bold text-[#1F2022]">لا توجد مشاريع مطابقة لخيارات البحث</h3>
+      <p class="mt-1 text-xs text-[#52555A]">جرّب تغيير الفلتر أو كن أول من يوثق تجربته في هذا المجال.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-[#D5D0C5] bg-[#E3DFD7] py-6 mt-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-medium text-[#52555A]">
+      <span>أرشيف مشاريع ماتت (Post-Mortem Archive) — جميع التقارير متاحة للتعلم المجتمعي.</span>
+      <span class="text-[#2D4A3E] font-bold">مراقبة تلقائية + مراجعة أدمن</span>
+    </div>
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1F2022]/55 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-md rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-6 sm:p-7 shadow-2xl animate-in">
+      <div class="flex items-start justify-between border-b border-[#D5D0C5] pb-4">
+        <div>
+          <h3 id="auth-modal-title" class="text-xl font-black text-[#1F2022]">تسجيل الدخول</h3>
+          <p class="mt-0.5 text-xs text-[#52555A]">سجّل دخولك لتوثيق تجربة مشروعك وتعديلها أو حذفها في أي وقت.</p>
+        </div>
+        <button onclick="closeAuthModal()" class="rounded-lg border border-[#D5D0C5] bg-white p-1.5 text-[#52555A] hover:text-[#1F2022]" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div class="mt-4 grid grid-cols-2 gap-1.5 rounded-xl border border-[#D5D0C5] bg-[#EAE7E1] p-1">
+        <button id="btn-mode-login" onclick="setAuthMode('login')" class="rounded-lg bg-white py-2 text-xs font-bold text-[#1F2022] shadow-xs transition">لدي حساب</button>
+        <button id="btn-mode-register" onclick="setAuthMode('register')" class="rounded-lg py-2 text-xs font-bold text-[#52555A] hover:text-[#1F2022] transition">إنشاء حساب جديد</button>
+      </div>
+
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="mt-4 space-y-3.5">
+        <div id="field-name" class="hidden">
+          <label class="mb-1 block text-xs font-bold text-[#1F2022]">الاسم الظاهر</label>
+          <input id="auth-name" type="text" placeholder="مثال: أحمد محمود" class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-[#1F2022]">البريد الإلكتروني</label>
+          <input id="auth-email" type="email" required placeholder="name@example.com" class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <div>
+          <label class="mb-1 block text-xs font-bold text-[#1F2022]">كلمة المرور</label>
+          <input id="auth-password" type="password" required minlength="6" placeholder="6 أحرف على الأقل" class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+        <p id="auth-error" class="hidden rounded-lg border border-[#9E3B33]/30 bg-[#F9ECEA] px-3 py-2 text-xs font-bold text-[#9E3B33]"></p>
+        <button id="auth-submit-btn" type="submit" class="w-full rounded-xl bg-[#9E3B33] py-2.5 text-sm font-bold text-white hover:bg-[#843029] transition">دخول</button>
+      </form>
+
+      <div class="my-4 flex items-center gap-3 text-[11px] font-bold text-[#52555A]">
+        <span class="h-px flex-1 bg-[#D5D0C5]"></span>
+        <span>أو سجّل عبر</span>
+        <span class="h-px flex-1 bg-[#D5D0C5]"></span>
+      </div>
+
+      <button onclick="handleGoogleLogin()" class="mb-2.5 w-full flex items-center justify-center gap-2 rounded-xl border border-[#D5D0C5] bg-white py-2.5 px-3 text-xs font-bold text-[#1F2022] hover:bg-[#EAE7E1]/60 transition">
+        <span>جوجل (Google)</span>
+      </button>
+
+      <button onclick="handleGuestLogin()" class="w-full rounded-xl border border-[#2D4A3E]/30 bg-[#E8EFEA] py-2.5 text-xs font-bold text-[#2D4A3E] hover:bg-[#DCE7DF] transition">
+        المتابعة كزائر (حساب مؤقت فوري)
+      </button>
+    </div>
+  </div>
+
+  <!-- ADD / EDIT PROJECT MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1F2022]/55 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-6 sm:p-7 shadow-2xl animate-in">
+      <div class="flex items-start justify-between border-b border-[#D5D0C5] pb-4">
+        <div>
+          <h3 id="project-modal-title" class="text-xl font-black text-[#1F2022]">وثّق تجربة مشروعك</h3>
+          <p class="mt-0.5 text-xs text-[#52555A]">تُراجع التجارب في صفحة الأدمن قبل النشر العام.</p>
+        </div>
+        <button onclick="closeProjectModal()" class="rounded-lg border border-[#D5D0C5] bg-white p-1.5 text-[#52555A] hover:text-[#1F2022]" aria-label="إغلاق">✕</button>
+      </div>
+
+      <form id="project-form" onsubmit="handleProjectSubmit(event)" class="mt-5 space-y-4">
+        <input type="hidden" id="p-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="mb-1 block text-xs font-bold text-[#1F2022]">اسم المشروع *</label>
+            <input id="p-name" type="text" required placeholder="مثال: متجر مستلزمات المكتب" class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-[#1F2022]">التصنيف *</label>
+            <select id="p-category" required class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+              <option value="متجر إلكتروني">متجر إلكتروني</option>
+              <option value="مطعم أو كافيه">مطعم أو كافيه</option>
+              <option value="تطبيق/موقع">تطبيق/موقع</option>
+              <option value="SaaS / برمجيات">SaaS / برمجيات</option>
+              <option value="قناة يوتيوب">قناة يوتيوب</option>
+              <option value="صناعة محتوى / بودكاست">صناعة محتوى / بودكاست</option>
+              <option value="مشروع محلي">مشروع محلي</option>
+              <option value="فريلانس/خدمة">فريلانس/خدمة</option>
+              <option value="وكالة تسويق">وكالة تسويق</option>
+              <option value="دورة أو منصة تعليمية">دورة أو منصة تعليمية</option>
+              <option value="دروبشيبينج">دروبشيبينج</option>
+              <option value="براند ملابس">براند ملابس</option>
+              <option value="ألعاب / ترفيه">ألعاب / ترفيه</option>
+              <option value="صناعة يدوية">صناعة يدوية</option>
+              <option value="عقارات / وساطة">عقارات / وساطة</option>
+              <option value="ذكاء اصطناعي">ذكاء اصطناعي</option>
+              <option value="أخرى">أخرى</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="mb-1 block text-xs font-bold text-[#1F2022]">مدة الاستمرار قبل الإغلاق *</label>
+            <input id="p-duration" type="text" required placeholder="مثال: 7 شهور" class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-[#1F2022]">الخسارة التقريبية (ج.م) *</label>
+            <input id="p-loss" type="number" min="0" required placeholder="مثال: 45000" class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="mb-1 block text-xs font-bold text-[#1F2022]">السبب الرئيسي للفشل *</label>
+            <select id="p-reason" required class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm font-semibold">
+              <option value="تسويق ضعيف">تسويق ضعيف</option>
+              <option value="نفاد الميزانية">نفاد الميزانية</option>
+              <option value="منتج غير مطلوب">منتج غير مطلوب</option>
+              <option value="مشاكل تقنية">مشاكل تقنية</option>
+              <option value="فقدان الشغف">فقدان الشغف</option>
+              <option value="خلاف بين الشركاء">خلاف بين الشركاء</option>
+              <option value="تسعير خاطئ">تسعير خاطئ</option>
+              <option value="منافسة شرسة">منافسة شرسة</option>
+              <option value="سوء إدارة المخزون">سوء إدارة المخزون</option>
+              <option value="توسع سريع ومبكر">توسع سريع ومبكر</option>
+              <option value="مشاكل في التوصيل/الشحن">مشاكل في التوصيل/الشحن</option>
+              <option value="قلة الخبرة في المجال">قلة الخبرة في المجال</option>
+              <option value="اعتماد على مصدر دخل واحد">اعتماد على مصدر دخل واحد</option>
+              <option value="عوائق قانونية أو تراخيص">عوائق قانونية أو تراخيص</option>
+              <option value="خدمة عملاء سيئة">خدمة عملاء سيئة</option>
+              <option value="احتراق نفسي وضغط عمل">احتراق نفسي وضغط عمل</option>
+              <option value="تغيّر السوق أو التضخم">تغيّر السوق أو التضخم</option>
+              <option value="سوء اختيار الموردين">سوء اختيار الموردين</option>
+              <option value="إطلاق متأخر جداً">إطلاق متأخر جداً</option>
+              <option value="سوء اختيار الموقع الجغرافي">سوء اختيار الموقع الجغرافي</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-bold text-[#9E3B33]">الدرس الأهم في سطر واحد *</label>
+          <input id="p-lesson" type="text" required maxlength="140" placeholder="مثال: اختبر الطلب قبل شراء مخزون كبير." class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div>
+          <label class="mb-1 block text-xs font-bold text-[#1F2022]">تفاصيل التجربة *</label>
+          <textarea id="p-details" rows="4" required placeholder="احكي الخطوات التي أخذتها وما الذي حدث..." class="soft-input w-full rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+        </div>
+
+        <div class="flex items-center gap-3 pt-2">
+          <button id="project-submit-btn" type="submit" class="flex-1 rounded-xl bg-[#9E3B33] py-2.5 text-sm font-bold text-white hover:bg-[#843029] transition">
+            حفظ وإرسال للمراجعة
+          </button>
+          <button type="button" onclick="closeProjectModal()" class="rounded-xl border border-[#D5D0C5] bg-white px-5 py-2.5 text-sm font-bold text-[#52555A] hover:text-[#1F2022]">
+            إلغاء
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DETAILS MODAL -->
+  <div id="details-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1F2022]/55 p-4 backdrop-blur-xs">
+    <div id="details-content" class="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[#D5D0C5] bg-[#FFFFFF] p-6 sm:p-8 shadow-2xl animate-in"></div>
+  </div>
+
+  <!-- CONFIRM DELETE MODAL -->
+  <div id="delete-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1F2022]/55 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-sm rounded-2xl border border-[#D5D0C5] bg-[#FFFFFF] p-6 shadow-2xl text-center space-y-4 animate-in">
+      <h4 class="text-lg font-black text-[#1F2022]">حذف التقرير نهائياً؟</h4>
+      <p class="text-xs text-[#52555A]">لن يمكن التراجع عن هذه الخطوة.</p>
+      <div class="flex items-center gap-2.5">
+        <button onclick="confirmDeleteProject()" class="flex-1 rounded-xl bg-[#9E3B33] py-2.5 text-xs font-bold text-white hover:bg-[#843029]">نعم، احذف</button>
+        <button onclick="closeDeleteModal()" class="flex-1 rounded-xl border border-[#D5D0C5] bg-[#F5F3EE] py-2.5 text-xs font-bold text-[#1F2022]">تراجع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PAGE MODAL -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#1F2022]/55 p-4 backdrop-blur-xs">
+    <div class="w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl border border-[#D5D0C5] bg-[#F5F3EE] p-6 sm:p-7 shadow-2xl animate-in space-y-5">
+      <div class="flex flex-wrap items-start justify-between gap-3 border-b border-[#D5D0C5] pb-4">
+        <div>
+          <h3 class="text-xl font-black text-[#1F2022]">صفحة الأدمن — مراجعة التجارب</h3>
+          <p class="mt-0.5 text-xs text-[#52555A]">أي تجربة ينزلها المستخدم تصل هنا أولاً.</p>
+        </div>
+        <button onclick="closeAdminModal()" class="rounded-lg border border-[#D5D0C5] bg-white p-1.5 text-[#52555A] hover:text-[#1F2022]" aria-label="إغلاق">✕</button>
+      </div>
+
+      <div id="admin-auth-gate" class="rounded-xl border border-[#D5D0C5] bg-white p-5 space-y-3">
+        <div class="text-sm font-black text-[#1F2022]">دخول الأدمن</div>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="admin-pin-input" type="password" placeholder="رمز الأدمن" class="soft-input flex-1 rounded-xl px-3.5 py-2 text-sm" />
+          <button onclick="unlockAdminPage()" class="rounded-xl bg-[#2D4A3E] px-5 py-2 text-xs font-bold text-white hover:bg-[#233A31]">دخول الصفحة</button>
+        </div>
+      </div>
+
+      <div id="admin-panel-body" class="hidden space-y-4">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-[#52555A]">التجارب بانتظار الموافقة: <strong id="admin-pending-count" class="text-[#9E3B33]">0</strong></span>
+          <button onclick="lockAdminPage()" class="rounded-lg border border-[#D5D0C5] bg-white px-3 py-1 text-xs font-bold text-[#52555A] hover:text-[#1F2022]">قفل الصفحة</button>
+        </div>
+        <div id="admin-pending-list" class="space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
+      updateProfile,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = 'mashare3-matet';
+    const firebaseConfig = {
+      apiKey: "AIzaSyDzPmVOrcpjKI_R99DQW7sHv1hAxV8u1mg",
+      authDomain: "mashare3-matet.firebaseapp.com",
+      projectId: "mashare3-matet",
+      storageBucket: "mashare3-matet.firebasestorage.app",
+      messagingSenderId: "200072225298",
+      appId: "1:200072225298:web:4f11f7091493a01be5ecb",
+      measurementId: "G-JLG5X6DPCH"
+    };
+
+    const SEED_PROJECTS = [
+      {
+        name: "متجر أدوات منزلية موسمية",
+        category: "متجر إلكتروني",
+        duration: "5 شهور",
+        lossEgp: 42000,
+        reason: "تسويق ضعيف",
+        lesson: "لا تعتمد على حملة إعلانية واحدة دون اختبار الجمهور والرسالة.",
+        details: "تم شراء دفعة كبيرة من المنتجات قبل التحقق من تكلفة الاستحواذ على العميل.",
+        status: "approved",
+        upvotes: 14,
+        upvotedBy: [],
+        authorId: "seed-1",
+        authorName: "أرشيف التجارب",
+        createdAt: Date.now() - 86400000 * 5
+      },
+      {
+        name: "تطبيق حجز مواعيد محلي",
+        category: "تطبيق/موقع",
+        duration: "8 شهور",
+        lossEgp: 92000,
+        reason: "نفاد الميزانية",
+        lesson: "ابدأ بنسخة أولية بسيطة قبل بناء لوحة تحكم معقدة.",
+        details: "استُنفدت الميزانية في التطوير التقني ولم يتبقَّ شيء للتشغيل والدعم.",
+        status: "approved",
+        upvotes: 22,
+        upvotedBy: [],
+        authorId: "seed-2",
+        authorName: "أرشيف التجارب",
+        createdAt: Date.now() - 86400000 * 3
+      }
+    ];
+
+    const ALL_REASONS = [
+      'تسويق ضعيف', 'نفاد الميزانية', 'منتج غير مطلوب', 'مشاكل تقنية', 'فقدان الشغف',
+      'خلاف بين الشركاء', 'تسعير خاطئ', 'منافسة شرسة', 'سوء إدارة المخزون', 'توسع سريع ومبكر',
+      'مشاكل في التوصيل/الشحن', 'قلة الخبرة في المجال', 'اعتماد على مصدر دخل واحد',
+      'عوائق قانونية أو تراخيص', 'خدمة عملاء سيئة', 'احتراق نفسي وضغط عمل',
+      'تغيّر السوق أو التضخم', 'سوء اختيار الموردين', 'إطلاق متأخر جداً', 'سوء اختيار الموقع الجغرافي'
+    ];
+
+    const BLOCKED_TERMS = [
+      'كس', 'كسم', 'كسمك', 'احا', 'عرص', 'معرص', 'خول', 'شرموط', 'شرموطة', 'متناك', 'منيك',
+      'قحبة', 'زبي', 'طيز', 'نياك', 'نياكة', 'نيك', 'سكس', 'سكسي', 'بورنو', 'خرا', 'بضان',
+      'fuck', 'fucker', 'fucking', 'shit', 'bitch', 'asshole', 'bastard', 'dick', 'cock', 'pussy', 'whore', 'slut',
+      'merde', 'putain', 'pute', 'connard', 'salope', 'puta', 'mierda', 'siktir', 'orospu'
+    ];
+
+    let app, auth, db;
+    let currentUser = null;
+    let allProjects = [];
+    let unsubscribeSnapshot = null;
+    let authMode = 'login';
+    let pendingDeleteId = null;
+    let isLocalMode = false;
+    let isAdminUnlocked = false;
+    let expectedAdminHash = null;
+
+    const STORAGE_KEY = 'post_mortem_archive_local_v1';
+    const COLLECTION_NAME = 'post_mortems';
+
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(String(text || ''));
+      const buf = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function withTimeout(promise, ms = 5000) {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('TIMEOUT')), ms))
+      ]);
+    }
+
+    function normalizeTextForModeration(input) {
+      return String(input || '')
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[إأآا]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/[+._\-/*\\~^`´'"(),:;!?@#$%^&*=<>[\]{}]/g, '')
+        .replace(/(.)\1{2,}/g, '$1$1')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function checkProfanityBot(fields) {
+      const rawCompact = String(fields.join(' ') || '').toLowerCase().replace(/[^a-z0-9\u0621-\u064A]/g, '');
+      const normalizedCombined = normalizeTextForModeration(fields.join(' '));
+      const normalizedCompact = normalizedCombined.replace(/\s+/g, '');
+
+      for (const term of BLOCKED_TERMS) {
+        const cleanTerm = normalizeTextForModeration(term).replace(/\s+/g, '');
+        if (!cleanTerm) continue;
+        if (
+          (cleanTerm.length >= 3 && normalizedCompact.includes(cleanTerm)) ||
+          (cleanTerm.length >= 3 && rawCompact.includes(cleanTerm))
+        ) {
+          return { flagged: true, matched: term };
+        }
+      }
+      return { flagged: false, matched: '' };
+    }
+
+    function sanitizeProjectsList(items) {
+      return (Array.isArray(items) ? items : []).filter(p => !checkProfanityBot([p?.name, p?.lesson, p?.details]).flagged);
+    }
+
+    function isApprovedProject(p) {
+      return p && p.status !== 'pending';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatCurrency(num) {
+      return (Number(num) || 0).toLocaleString('ar-EG') + ' ج.م';
+    }
+
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById('toast');
+      const dot = document.getElementById('toast-dot');
+      document.getElementById('toast-msg').textContent = msg;
+      dot.className = `h-2.5 w-2.5 rounded-full shrink-0 ${isError ? 'bg-[#9E3B33]' : 'bg-[#2D4A3E]'}`;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 3400);
+    }
+
+    function loadLocalProjects() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const cleaned = sanitizeProjectsList(parsed);
+          if (cleaned.length > 0) return cleaned;
+        }
+      } catch (e) {}
+      const seeded = SEED_PROJECTS.map((p, i) => ({ id: 'local-' + (i + 1), ...p }));
+      saveLocalProjects(seeded);
+      return seeded;
+    }
+
+    function saveLocalProjects(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {}
+    }
+
+    function switchToLocalFallback() {
+      if (unsubscribeSnapshot) {
+        unsubscribeSnapshot();
+        unsubscribeSnapshot = null;
+      }
+      isLocalMode = true;
+      allProjects = loadLocalProjects().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      const syncEl = document.getElementById('sync-status');
+      if (syncEl) {
+        syncEl.innerHTML = `<span class="h-2 w-2 rounded-full bg-[#2D4A3E]"></span> وضع محلي (محفوظ على جهازك)`;
+      }
+      renderProjects();
+    }
+
+    function updateAuthUI(user) {
+      const outEl = document.getElementById('auth-logged-out');
+      const inEl = document.getElementById('auth-logged-in');
+      const nameEl = document.getElementById('user-display-name');
+      if (user) {
+        outEl.classList.add('hidden');
+        inEl.classList.remove('hidden');
+        inEl.classList.add('flex');
+        nameEl.textContent = user.isAnonymous ? 'زائر' : (user.displayName || user.email?.split('@')[0] || 'مستخدم');
+      } else {
+        outEl.classList.remove('hidden');
+        inEl.classList.add('hidden');
+        inEl.classList.remove('flex');
+      }
+    }
+
+    function updatePendingBadge() {
+      const pendingCount = allProjects.filter(p => p.status === 'pending').length;
+      document.getElementById('pending-badge').textContent = String(pendingCount);
+      const adminCount = document.getElementById('admin-pending-count');
+      if (adminCount) adminCount.textContent = String(pendingCount);
+    }
+
+    function renderAdminList() {
+      const listEl = document.getElementById('admin-pending-list');
+      const pending = allProjects.filter(p => p.status === 'pending');
+      updatePendingBadge();
+
+      if (pending.length === 0) {
+        listEl.innerHTML = `<div class="rounded-xl border border-dashed border-[#C2BCB0] bg-white p-8 text-center text-xs font-bold text-[#52555A]">لا توجد تجارب جديدة بانتظار المراجعة حالياً.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = pending.map(p => {
+        const botCheck = checkProfanityBot([p.name, p.lesson, p.details]);
+        return `
+          <div class="rounded-xl border border-[#D5D0C5] bg-white p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="text-base font-black text-[#1F2022]">${escapeHtml(p.name)}</h4>
+                <div class="text-[11px] font-bold text-[#52555A]">${escapeHtml(p.category)} • ${escapeHtml(p.reason)} • ${formatCurrency(p.lossEgp)}</div>
+              </div>
+              <span class="rounded-full px-2.5 py-1 text-[11px] font-bold ${botCheck.flagged ? 'bg-[#F9ECEA] text-[#9E3B33]' : 'bg-[#E8EFEA] text-[#2D4A3E]'}">
+                ${botCheck.flagged ? 'تحذير البوت: ' + escapeHtml(botCheck.matched) : 'سليم حسب البوت'}
+              </span>
+            </div>
+            <p class="text-xs font-bold text-[#2D4A3E]">الدرس: ${escapeHtml(p.lesson)}</p>
+            <p class="text-xs text-[#52555A]">${escapeHtml(p.details)}</p>
+            <div class="flex items-center gap-2 pt-2 border-t border-[#EAE7E1]">
+              <button onclick="approvePendingProject('${p.id}')" class="rounded-lg bg-[#2D4A3E] px-3.5 py-1.5 text-xs font-bold text-white">موافقة ونشر</button>
+              <button onclick="rejectPendingProject('${p.id}')" class="rounded-lg bg-[#9E3B33] px-3.5 py-1.5 text-xs font-bold text-white">رفض وحذف</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderStatsAndChart() {
+      const publicProjects = allProjects.filter(isApprovedProject);
+      const total = publicProjects.length;
+      const totalLoss = publicProjects.reduce((sum, p) => sum + (Number(p.lossEgp) || 0), 0);
+
+      const counts = {};
+      ALL_REASONS.forEach(r => counts[r] = 0);
+      publicProjects.forEach(p => {
+        counts[p.reason] = (counts[p.reason] || 0) + 1;
+      });
+
+      const sortedReasons = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const topEntry = sortedReasons[0];
+      const topReason = topEntry && topEntry[1] > 0 ? topEntry[0] : '—';
+      const maxCount = topEntry ? topEntry[1] : 0;
+
+      document.getElementById('stat-count').textContent = total.toLocaleString('ar-EG');
+      document.getElementById('stat-losses').textContent = formatCurrency(totalLoss);
+      document.getElementById('stat-top-reason').textContent = topReason;
+
+      document.getElementById('reason-chart').innerHTML = sortedReasons.slice(0, 6).map(([reason, c]) => {
+        const pct = total > 0 ? Math.round((c / total) * 100) : 0;
+        const isTop = c === maxCount && c > 0;
+        return `
+          <div class="rounded-xl border border-[#D5D0C5] bg-white p-2.5">
+            <div class="flex items-center justify-between gap-1 text-[11px] font-bold mb-1.5">
+              <span class="text-[#1F2022] truncate">${escapeHtml(reason)}</span>
+              <span class="${isTop ? 'text-[#9E3B33]' : 'text-[#52555A]'} shrink-0">${pct}%</span>
+            </div>
+            <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#EAE7E1]">
+              <div class="h-full rounded-full ${isTop ? 'bg-[#9E3B33]' : 'bg-[#2D4A3E]'}" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const empty = document.getElementById('empty-state');
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const cat = document.getElementById('filter-category').value;
+      const reason = document.getElementById('filter-reason').value;
+
+      updatePendingBadge();
+      if (isAdminUnlocked) renderAdminList();
+
+      const filtered = allProjects.filter(p => {
+        if (!isApprovedProject(p)) return false;
+        const okCat = cat === 'الكل' || p.category === cat;
+        const okReason = reason === 'الكل' || p.reason === reason;
+        const okQ = !q ||
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.lesson || '').toLowerCase().includes(q) ||
+          (p.details || '').toLowerCase().includes(q);
+        return okCat && okReason && okQ;
+      });
+
+      renderStatsAndChart();
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(p => {
+        const isOwner = currentUser && p.authorId === currentUser.uid;
+        const upvotedBy = Array.isArray(p.upvotedBy) ? p.upvotedBy : [];
+        const hasUpvoted = currentUser && upvotedBy.includes(currentUser.uid);
+
+        return `
+          <article class="warm-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-4 animate-in">
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="rounded-lg border border-[#D5D0C5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#1F2022]">${escapeHtml(p.category)}</span>
+                <span class="rounded-full border border-[#9E3B33]/25 bg-[#F9ECEA] px-2.5 py-1 text-[11px] font-bold text-[#9E3B33]">${escapeHtml(p.reason)}</span>
+              </div>
+              <h3 onclick="openDetailsModal('${p.id}')" class="cursor-pointer text-lg sm:text-xl font-black text-[#1F2022] hover:text-[#9E3B33] transition">${escapeHtml(p.name)}</h3>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 rounded-xl border border-[#D5D0C5] bg-white p-3">
+              <div>
+                <div class="text-[11px] font-semibold text-[#52555A]">مدة الاستمرار</div>
+                <div class="text-sm font-black text-[#1F2022]">${escapeHtml(p.duration)}</div>
+              </div>
+              <div class="border-r border-[#EAE7E1] pr-3">
+                <div class="text-[11px] font-semibold text-[#52555A]">الخسارة التقريبية</div>
+                <div class="text-sm font-black text-[#9E3B33]">${formatCurrency(p.lossEgp)}</div>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-[#2D4A3E]/20 bg-[#E8EFEA]/65 p-3.5">
+              <div class="text-[11px] font-extrabold text-[#2D4A3E] mb-1">الدرس الأهم في سطر:</div>
+              <p class="text-sm font-semibold text-[#1F2022]">${escapeHtml(p.lesson)}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#D5D0C5] pt-3.5">
+              <div class="flex items-center gap-2">
+                <button onclick="toggleUpvote('${p.id}')" class="inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-bold transition ${hasUpvoted ? 'border-[#2D4A3E] bg-[#2D4A3E] text-white' : 'border-[#D5D0C5] bg-white text-[#1F2022]'}">
+                  <span>استفدت من الدرس</span>
+                  <span class="rounded px-1.5 py-0.5 text-[11px] font-black ${hasUpvoted ? 'bg-white/20 text-white' : 'bg-[#EAE7E1] text-[#1F2022]'}">${p.upvotes || 0}</span>
+                </button>
+                <button onclick="openDetailsModal('${p.id}')" class="rounded-xl border border-[#D5D0C5] bg-white px-3 py-1.5 text-xs font-bold text-[#52555A]">التفاصيل ←</button>
+              </div>
+
+              ${isOwner ? `
+                <div class="flex items-center gap-1.5">
+                  <button onclick="openEditModal('${p.id}')" class="rounded-lg border border-[#D5D0C5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#2D4A3E]">تعديل</button>
+                  <button onclick="openDeleteModal('${p.id}')" class="rounded-lg border border-[#D5D0C5] bg-white px-2.5 py-1 text-[11px] font-bold text-[#9E3B33]">حذف</button>
+                </div>
+              ` : `<span class="text-[11px] font-medium text-[#52555A]">بواسطة: ${escapeHtml(p.authorName || 'مساهم')}</span>`}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function getCollectionRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME);
+    }
+
+    function subscribeToProjects() {
+      if (!currentUser || isLocalMode) return;
+      if (unsubscribeSnapshot) unsubscribeSnapshot();
+      unsubscribeSnapshot = onSnapshot(
+        getCollectionRef(),
+        (snapshot) => {
+          const items = [];
+          snapshot.forEach(d => items.push({ id: d.id, ...d.data() }));
+          allProjects = sanitizeProjectsList(items).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          document.getElementById('sync-status').innerHTML = `<span class="h-2 w-2 rounded-full bg-[#2D4A3E]"></span> متصل بالسيرفر`;
+          renderProjects();
+        },
+        () => switchToLocalFallback()
+      );
+    }
+
+    async function initFirebase() {
+      expectedAdminHash = await sha256Hex('181981abdonx1111');
+      const fallbackTimer = setTimeout(() => {
+        if (!allProjects.length && !isLocalMode) switchToLocalFallback();
+      }, 4000);
+
+      try {
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          updateAuthUI(user);
+          clearTimeout(fallbackTimer);
+          if (user && !isLocalMode) subscribeToProjects();
+          else switchToLocalFallback();
+        });
+
+        signInAnonymously(auth).catch(() => switchToLocalFallback());
+      } catch (e) {
+        clearTimeout(fallbackTimer);
+        switchToLocalFallback();
+      }
+    }
+
+    // Global Handlers
+    window.applyFilters = () => renderProjects();
+    window.openAuthModal = (mode = 'login') => {
+      setAuthMode(mode);
+      document.getElementById('auth-error').classList.add('hidden');
+      document.getElementById('auth-modal').classList.replace('hidden', 'flex');
+    };
+    window.closeAuthModal = () => document.getElementById('auth-modal').classList.replace('flex', 'hidden');
+    window.setAuthMode = (mode) => {
+      authMode = mode;
+      const isReg = mode === 'register';
+      document.getElementById('auth-modal-title').textContent = isReg ? 'إنشاء حساب جديد' : 'تسجيل الدخول';
+      document.getElementById('field-name').classList.toggle('hidden', !isReg);
+      document.getElementById('auth-submit-btn').textContent = isReg ? 'إنشاء الحساب' : 'دخول';
+    };
+
+    window.handleAuthSubmit = async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('auth-error');
+      errEl.classList.add('hidden');
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const name = document.getElementById('auth-name').value.trim();
+      try {
+        let cred;
+        if (authMode === 'register') {
+          cred = await createUserWithEmailAndPassword(auth, email, password);
+          if (name) await updateProfile(cred.user, { displayName: name });
+        } else {
+          cred = await signInWithEmailAndPassword(auth, email, password);
+        }
+        currentUser = cred.user;
+        updateAuthUI(cred.user);
+        closeAuthModal();
+        showToast('تم تسجيل الدخول بنجاح.');
+      } catch (err) {
+        errEl.textContent = 'تأكد من صحة البريد الإلكتروني وكلمة المرور.';
+        errEl.classList.remove('hidden');
+      }
+    };
+
+    window.handleGoogleLogin = async () => {
+      try {
+        const cred = await signInWithPopup(auth, new GoogleAuthProvider());
+        currentUser = cred.user;
+        updateAuthUI(cred.user);
+        closeAuthModal();
+        showToast('تم تسجيل الدخول بجوجل بنجاح.');
+      } catch (err) {
+        showToast('تعذر تسجيل الدخول بجوجل.', true);
+      }
+    };
+
+    window.handleGuestLogin = async () => {
+      try {
+        const cred = await signInAnonymously(auth);
+        currentUser = cred.user;
+        updateAuthUI(cred.user);
+        closeAuthModal();
+        showToast('تم الدخول كزائر.');
+      } catch (err) {
+        switchToLocalFallback();
+        closeAuthModal();
+      }
+    };
+
+    window.handleLogout = async () => {
+      if (auth) await signOut(auth).catch(() => {});
+      currentUser = null;
+      updateAuthUI(null);
+      showToast('تم تسجيل الخروج.');
+    };
+
+    window.openProjectModal = () => {
+      document.getElementById('project-modal-title').textContent = 'وثّق تجربة مشروعك';
+      document.getElementById('project-submit-btn').textContent = 'حفظ وإرسال للمراجعة';
+      document.getElementById('project-form').reset();
+      document.getElementById('p-id').value = '';
+      document.getElementById('project-modal').classList.replace('hidden', 'flex');
+    };
+
+    window.openEditModal = (id) => {
+      const p = allProjects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('project-modal-title').textContent = 'تعديل تقرير المشروع';
+      document.getElementById('project-submit-btn').textContent = 'حفظ التعديلات';
+      document.getElementById('p-id').value = p.id;
+      document.getElementById('p-name').value = p.name || '';
+      document.getElementById('p-category').value = p.category || 'متجر إلكتروني';
+      document.getElementById('p-duration').value = p.duration || '';
+      document.getElementById('p-loss').value = p.lossEgp ?? 0;
+      document.getElementById('p-reason').value = p.reason || 'تسويق ضعيف';
+      document.getElementById('p-lesson').value = p.lesson || '';
+      document.getElementById('p-details').value = p.details || '';
+      document.getElementById('project-modal').classList.replace('hidden', 'flex');
+    };
+
+    window.closeProjectModal = () => document.getElementById('project-modal').classList.replace('flex', 'hidden');
+
+    window.openAdminModal = () => {
+      document.getElementById('admin-modal').classList.replace('hidden', 'flex');
+      document.getElementById('admin-auth-gate').classList.toggle('hidden', isAdminUnlocked);
+      document.getElementById('admin-panel-body').classList.toggle('hidden', !isAdminUnlocked);
+      if (isAdminUnlocked) renderAdminList();
+    };
+
+    window.closeAdminModal = () => document.getElementById('admin-modal').classList.replace('flex', 'hidden');
+
+    window.unlockAdminPage = async () => {
+      const pin = document.getElementById('admin-pin-input').value.trim();
+      const inputHash = await sha256Hex(pin);
+      if (inputHash !== expectedAdminHash) {
+        showToast('رمز الأدمن غير صحيح.', true);
+        return;
+      }
+      isAdminUnlocked = true;
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-auth-gate').classList.add('hidden');
+      document.getElementById('admin-panel-body').classList.remove('hidden');
+      renderAdminList();
+      showToast('تم فتح صفحة الأدمن.');
+    };
+
+    window.lockAdminPage = () => {
+      isAdminUnlocked = false;
+      document.getElementById('admin-auth-gate').classList.remove('hidden');
+      document.getElementById('admin-panel-body').classList.add('hidden');
+    };
+
+    window.approvePendingProject = async (id) => {
+      allProjects = allProjects.map(p => p.id === id ? { ...p, status: 'approved' } : p);
+      saveLocalProjects(allProjects);
+      renderProjects();
+      showToast('تم نشر التجربة في الأرشيف العام.');
+      if (!isLocalMode && db) {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, id), { status: 'approved' }).catch(() => {});
+      }
+    };
+
+    window.rejectPendingProject = async (id) => {
+      allProjects = allProjects.filter(p => p.id !== id);
+      saveLocalProjects(allProjects);
+      renderProjects();
+      showToast('تم رفض وحذف التجربة.');
+      if (!isLocalMode && db) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, id)).catch(() => {});
+      }
+    };
+
+    window.handleProjectSubmit = async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('p-id').value;
+      const payload = {
+        name: document.getElementById('p-name').value.trim(),
+        category: document.getElementById('p-category').value,
+        duration: document.getElementById('p-duration').value.trim(),
+        lossEgp: Number(document.getElementById('p-loss').value) || 0,
+        reason: document.getElementById('p-reason').value,
+        lesson: document.getElementById('p-lesson').value.trim(),
+        details: document.getElementById('p-details').value.trim(),
+      };
+
+      const moderation = checkProfanityBot([payload.name, payload.lesson, payload.details]);
+      if (moderation.flagged) {
+        showToast(`تم حظر النشر بواسطة بوت المراقبة (${moderation.matched}).`, true);
+        return;
+      }
+
+      const submitBtn = document.getElementById('project-submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جاري الحفظ...';
+
+      try {
+        if (id) {
+          allProjects = allProjects.map(item => item.id === id ? { ...item, ...payload } : item);
+          saveLocalProjects(allProjects);
+          if (!isLocalMode && db) {
+            await withTimeout(updateDoc(doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, id), payload));
+          }
+          showToast('تم تحديث التقرير.');
+        } else {
+          const newItem = {
+            id: 'local-' + Date.now(),
+            ...payload,
+            status: 'pending',
+            upvotes: 0,
+            upvotedBy: [],
+            authorId: currentUser?.uid || 'local-user',
+            authorName: currentUser?.displayName || 'مستخدم',
+            createdAt: Date.now()
+          };
+          allProjects.unshift(newItem);
+          saveLocalProjects(allProjects);
+          if (!isLocalMode && db && currentUser) {
+            await withTimeout(addDoc(getCollectionRef(), newItem)).catch(() => switchToLocalFallback());
+          }
+          showToast('تم إرسال التجربة إلى صفحة الأدمن للمراجعة.');
+        }
+        renderProjects();
+        closeProjectModal();
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = id ? 'حفظ التعديلات' : 'حفظ وإرسال للمراجعة';
+      }
+    };
+
+    window.toggleUpvote = async (id) => {
+      const p = allProjects.find(x => x.id === id);
+      if (!p) return;
+      const uid = currentUser?.uid || 'local-user';
+      const upvotedBy = Array.isArray(p.upvotedBy) ? [...p.upvotedBy] : [];
+      const idx = upvotedBy.indexOf(uid);
+      let newCount = Number(p.upvotes) || 0;
+      if (idx >= 0) {
+        upvotedBy.splice(idx, 1);
+        newCount = Math.max(0, newCount - 1);
+      } else {
+        upvotedBy.push(uid);
+        newCount += 1;
+      }
+      p.upvotes = newCount;
+      p.upvotedBy = upvotedBy;
+      saveLocalProjects(allProjects);
+      renderProjects();
+      if (!isLocalMode && db) {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, id), { upvotes: newCount, upvotedBy }).catch(() => {});
+      }
+    };
+
+    window.openDeleteModal = (id) => {
+      pendingDeleteId = id;
+      document.getElementById('delete-modal').classList.replace('hidden', 'flex');
+    };
+    window.closeDeleteModal = () => {
+      pendingDeleteId = null;
+      document.getElementById('delete-modal').classList.replace('flex', 'hidden');
+    };
+    window.confirmDeleteProject = async () => {
+      if (!pendingDeleteId) return;
+      const id = pendingDeleteId;
+      allProjects = allProjects.filter(x => x.id !== id);
+      saveLocalProjects(allProjects);
+      renderProjects();
+      closeDeleteModal();
+      showToast('تم حذف التقرير.');
+      if (!isLocalMode && db) {
+        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', COLLECTION_NAME, id)).catch(() => {});
+      }
+    };
+
+    window.openDetailsModal = (id) => {
+      const p = allProjects.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('details-content').innerHTML = `
+        <div class="space-y-4">
+          <div class="flex items-start justify-between border-b border-[#D5D0C5] pb-3">
+            <h3 class="text-xl font-black text-[#1F2022]">${escapeHtml(p.name)}</h3>
+            <button onclick="closeDetailsModal()" class="rounded-lg border border-[#D5D0C5] bg-[#F5F3EE] px-2.5 py-1 text-xs font-bold">✕</button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 rounded-xl bg-[#F5F3EE] p-3 text-xs">
+            <div><span class="text-[#52555A]">المدة:</span> <strong>${escapeHtml(p.duration)}</strong></div>
+            <div><span class="text-[#52555A]">الخسارة:</span> <strong class="text-[#9E3B33]">${formatCurrency(p.lossEgp)}</strong></div>
+            <div><span class="text-[#52555A]">السبب:</span> <strong>${escapeHtml(p.reason)}</strong></div>
+          </div>
+          <div class="rounded-xl bg-[#E8EFEA] p-3.5 text-sm font-bold text-[#1F2022]">الدرس: ${escapeHtml(p.lesson)}</div>
+          <p class="text-sm text-[#52555A] whitespace-pre-line">${escapeHtml(p.details)}</p>
+        </div>
+      `;
+      document.getElementById('details-modal').classList.replace('hidden', 'flex');
+    };
+    window.closeDetailsModal = () => document.getElementById('details-modal').classList.replace('flex', 'hidden');
+
+    window.addEventListener('DOMContentLoaded', initFirebase);
+  </script>
+</body>
+</html>
