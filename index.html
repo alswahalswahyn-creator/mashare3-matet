@@ -1058,30 +1058,6 @@
 
     window.closeProjectModal = () => document.getElementById('project-modal').classList.replace('flex', 'hidden');
 
-    window.openAdminModal = () => {
-      document.getElementById('admin-modal').classList.replace('hidden', 'flex');
-      document.getElementById('admin-auth-gate').classList.toggle('hidden', isAdminUnlocked);
-      document.getElementById('admin-panel-body').classList.toggle('hidden', !isAdminUnlocked);
-      if (isAdminUnlocked) renderAdminList();
-    };
-
-    window.closeAdminModal = () => document.getElementById('admin-modal').classList.replace('flex', 'hidden');
-
-    window.unlockAdminPage = async () => {
-      const pin = document.getElementById('admin-pin-input').value.trim();
-      const inputHash = await sha256Hex(pin);
-      if (inputHash !== expectedAdminHash) {
-        showToast('رمز الأدمن غير صحيح.', true);
-        return;
-      }
-      isAdminUnlocked = true;
-      document.getElementById('admin-pin-input').value = '';
-      document.getElementById('admin-auth-gate').classList.add('hidden');
-      document.getElementById('admin-panel-body').classList.remove('hidden');
-      renderAdminList();
-      showToast('تم فتح صفحة الأدمن.');
-    };
-
     window.lockAdminPage = () => {
       isAdminUnlocked = false;
       document.getElementById('admin-auth-gate').classList.remove('hidden');
